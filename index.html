@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1월 4일 팝플의 날 | 팝콘플래닛 기념일</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Jua (전체 통일 폰트) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti (폭죽 효과) -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Jua"', 'sans-serif'],
+                        display: ['"Jua"', 'sans-serif'],
+                    },
+                    colors: {
+                        creamLight: '#fbf3d5',
+                        creamDark: '#f6ebc3',
+                        cocoa: '#5a3e28',
+                        cocoaSoft: '#7a593d',
+                        pastelYellow: '#ffe082',
+                        pastelOrange: '#ffb770',
+                        pastelPeach: '#ffcab0',
+                        pastelPink: '#f7c6d0',
+                        pastelBlue: '#b8d8f2',
+                        pastelMint: '#bce3c5',
+                        pastelLavender: '#d8ccf2',
+                        paperWhite: '#fffdf5',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 모든 요소에 Jua 폰트 100% 통일 */
+        *, *::before, *::after, body, h1, h2, h3, h4, h5, h6, p, button, input, textarea, select, canvas {
+            font-family: 'Jua', sans-serif !important;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        /* 잡티/도트/노이즈 없는 깨끗한 크림~버터 그라데이션 배경 */
+        body {
+            background: linear-gradient(180deg, #fbf3d5 0%, #f6ebc3 100%);
+            color: #5a3e28;
+            line-height: 1.75;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        /* 줄간격 최적화 토큰 */
+        h1, h2, h3, h4, h5, h6 {
+            line-height: 1.35;
+        }
+        p {
+            line-height: 1.75;
+        }
+        button, .badge-text {
+            line-height: 1.35;
+        }
+        .card-body {
+            line-height: 1.65;
+        }
+        /* 따뜻한 손그림 카드 테두리 & 부드러운 입체감 */
+        .hand-card {
+            background-color: #fffdf5;
+            border: 3px solid #5a3e28;
+            box-shadow: 0 5px 0 #5a3e28;
+        }
+        .hand-card-sm {
+            background-color: #fffdf5;
+            border: 2.5px solid #5a3e28;
+            box-shadow: 0 3px 0 #5a3e28;
+        }
+        .hand-btn {
+            border: 2.5px solid #5a3e28;
+            box-shadow: 0 4px 0 #5a3e28;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+        }
+        .hand-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 0 #5a3e28;
+        }
+        .hand-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #5a3e28;
+        }
+        /* SVG 기본 정렬 (글자와의 간격 균형) */
+        svg.cute-icon {
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+        /* 포스트잇 살짝 기울기 */
+        .note-card:nth-child(even) { transform: rotate(1.2deg); }
+        .note-card:nth-child(odd) { transform: rotate(-1.2deg); }
+        .note-card:hover { transform: rotate(0deg) scale(1.02); z-index: 10; }
+        /* 둥둥 떠다니는 애니메이션 */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-gentle-float {
+            animation: gentleFloat 3.2s ease-in-out infinite;
+        }
+        /* 티켓 좌우 절취 홈 */
+        .ticket-shell {
+            position: relative;
+        }
+        .ticket-shell::before,
+        .ticket-shell::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background-color: #f8eed0;
+            border: 3px solid #5a3e28;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+        }
+        .ticket-shell::before { left: -14px; }
+        .ticket-shell::after { right: -14px; }
+        /* 캔버스 터치 제어 */
+        canvas.game-canvas {
+            touch-action: none;
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        /* 로그인 & 프로필 모달 줄간격 최적화 */
+        .modal-backdrop {
+            background: rgba(90, 62, 40, 0.45);
+            backdrop-filter: blur(4px);
+        }
+        .chat-avatar-btn {
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+        .chat-avatar-btn:hover {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pastelYellow selection:text-cocoa">
+
+    <!-- 0. 초기 로그인 게이트 (구글 / 네이버 아이디 로그인) -->
+    <div id="loginGate" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+        <div class="hand-card rounded-[2rem] bg-paperWhite w-full max-w-md p-7 sm:p-9 text-center">
+            <div class="inline-flex items-center gap-2 bg-[#5a3e28] text-[#fbf3d5] px-4 py-1.5 rounded-full text-sm mb-4">
+                <span>1월 4일 팝플의 날</span>
+            </div>
+            <h2 class="text-3xl text-cocoa mb-2">팝플의 날 입장하기</h2>
+            <p class="text-base text-cocoaSoft mb-6 leading-[1.75]">
+                구글 또는 네이버 아이디로 로그인하면<br>
+                내가 남긴 활동, 퀴즈, 게임 기록, 채팅 프사가 저장돼요!
+            </p>
+
+            <!-- 로그인 플랫폼 선택 버튼 -->
+            <div class="grid grid-cols-2 gap-3 mb-5">
+                <button type="button" id="pickGoogleBtn" onclick="selectLoginProvider('google')"
+                    class="hand-btn py-3 rounded-2xl bg-pastelBlue text-cocoa text-base flex items-center justify-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-paperWhite border-2 border-cocoa inline-flex items-center justify-center text-sm font-bold">G</span>
+                    <span>구글 로그인</span>
+                </button>
+                <button type="button" id="pickNaverBtn" onclick="selectLoginProvider('naver')"
+                    class="hand-btn py-3 rounded-2xl bg-paperWhite text-cocoaSoft text-base flex items-center justify-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-pastelMint border-2 border-cocoa inline-flex items-center justify-center text-sm font-bold text-cocoa">N</span>
+                    <span>네이버 로그인</span>
+                </button>
+            </div>
+
+            <!-- 아이디 & 닉네임 입력 폼 -->
+            <form id="loginForm" class="space-y-3.5 text-left">
+                <div>
+                    <label id="loginIdLabel" for="loginAccountId" class="block text-sm text-cocoa mb-1">구글 아이디 (이메일)</label>
+                    <input id="loginAccountId" type="text" required maxlength="40" placeholder="example@gmail.com"
+                        class="w-full px-4 py-3 rounded-2xl bg-creamLight border-2 border-cocoa/40 focus:border-cocoa focus:outline-none text-base text-cocoa">
+                </div>
+                <div>
+                    <label for="loginNickname" class="block text-sm text-cocoa mb-1">사용할 닉네임</label>
+                    <input id="loginNickname" type="text" required maxlength="12" placeholder="예: 팝콘친구"
+                        class="w-full px-4 py-3 rounded-2xl bg-creamLight border-2 border-cocoa/40 focus:border-cocoa focus:outline-none text-base text-cocoa">
+                </div>
+                <button type="submit" class="hand-btn w-full py-3.5 rounded-full bg-pastelOrange hover:bg-[#ffa754] text-cocoa text-xl mt-2">
+                    로그인하고 입장하기
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 0.5. 로그인된 내 계정 바 -->
+    <div id="accountBar" class="hidden max-w-4xl mx-auto px-4 pt-5 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="openMyProfile()" class="hand-btn bg-paperWhite rounded-full px-4 py-2 flex items-center gap-2.5 text-sm sm:text-base text-cocoa">
+            <img id="accountBarAvatar" src="" alt="내 프사" class="w-8 h-8 rounded-full border-2 border-cocoa object-cover bg-creamLight">
+            <span id="accountBarProvider" class="badge-text px-2 py-0.5 rounded-full border border-cocoa text-xs bg-pastelBlue">구글</span>
+            <span id="accountBarNick">팝플친구</span>
+            <span class="text-xs text-cocoaSoft hidden sm:inline">· 내 정보</span>
+        </button>
+        <button type="button" onclick="logoutAccount()" class="hand-btn bg-pastelPink hover:bg-[#f2b3c2] rounded-full px-4 py-2 text-sm text-cocoa">
+            로그아웃
+        </button>
+    </div>
+
+    <!-- 1. 히어로 & 실시간 D-Day 카운트다운 (상단 네비게이션 메뉴바 없음) -->
+    <section id="hero" class="relative pt-10 pb-16 sm:pt-14 sm:pb-24 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <!-- 히어로 팝콘 캐릭터 (티켓에도 동일하게 복사됨) -->
+            <div class="flex justify-center mb-6 animate-gentle-float">
+                <svg id="heroPopcornSvg" class="cute-icon w-28 h-28 sm:w-32 sm:h-32" viewBox="0 0 104 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="30" cy="36" r="16" fill="#fffdf5" stroke="#5a3e28" stroke-width="4"/>
+                    <circle cx="52" cy="24" r="19" fill="#ffe082" stroke="#5a3e28" stroke-width="4"/>
+                    <circle cx="74" cy="36" r="16" fill="#fffdf5" stroke="#5a3e28" stroke-width="4"/>
+                    <path d="M16 48H88L78 102H26L16 48Z" fill="#ffb770" stroke="#5a3e28" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M34 48L39 102M52 48V102M70 48L65 102" stroke="#fffdf5" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="43" cy="74" r="3.5" fill="#5a3e28"/>
+                    <circle cx="61" cy="74" r="3.5" fill="#5a3e28"/>
+                    <path d="M47 82C49.5 85 54.5 85 57 82" stroke="#5a3e28" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <div class="inline-flex items-center gap-2 bg-pastelYellow border-2 border-cocoa px-5 py-1.5 rounded-full text-sm sm:text-base mb-5">
+                <span>매년 1월 4일 · 팝콘플래닛 기념일</span>
+            </div>
+            <h1 class="text-4xl sm:text-6xl text-cocoa mb-4 leading-[1.3]">
+                1월 4일 <span class="text-[#d97724]">팝플의 날</span>
+            </h1>
+            <p class="text-base sm:text-xl text-cocoaSoft mb-8 max-w-2xl mx-auto leading-[1.75]">
+                팝콘플래닛 친구들과 함께하는 특별한 하루!<br>
+                축하 방명록, 참여형 퀴즈, 미니 게임 10종, 나만의 기념 티켓을 즐겨보세요.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3.5 mb-12">
+                <button id="confettiBtn" type="button" class="hand-btn px-7 py-3.5 rounded-full bg-pastelOrange hover:bg-[#ffa754] text-cocoa text-lg">
+                    축하 폭죽 터뜨리기
+                </button>
+                <a href="#chat" class="hand-btn px-7 py-3.5 rounded-full bg-pastelMint hover:bg-[#a6dab2] text-cocoa text-lg inline-block">
+                    팝플 채팅방 가기
+                </a>
+            </div>
+
+            <!-- 실시간 D-Day 카운트다운 카드 -->
+            <div class="hand-card rounded-[2rem] p-6 sm:p-9 max-w-3xl mx-auto">
+                <p id="countdownSubtitle" class="text-base sm:text-lg text-cocoaSoft mb-1">
+                    다음 1월 4일 팝플의 날까지
+                </p>
+                <h2 id="countdownTitle" class="text-2xl sm:text-3xl text-cocoa mb-7">
+                    얼마나 남았을까요?
+                </h2>
+
+                <!-- 타이머 박스 -->
+                <div id="timerGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto">
+                    <div class="bg-creamLight border-2 border-cocoa rounded-2xl p-4 sm:p-5">
+                        <div id="days" class="text-4xl sm:text-5xl text-[#d97724] leading-tight">00</div>
+                        <div class="text-base text-cocoaSoft mt-1">일</div>
+                    </div>
+                    <div class="bg-creamLight border-2 border-cocoa rounded-2xl p-4 sm:p-5">
+                        <div id="hours" class="text-4xl sm:text-5xl text-cocoa leading-tight">00</div>
+                        <div class="text-base text-cocoaSoft mt-1">시간</div>
+                    </div>
+                    <div class="bg-creamLight border-2 border-cocoa rounded-2xl p-4 sm:p-5">
+                        <div id="minutes" class="text-4xl sm:text-5xl text-cocoa leading-tight">00</div>
+                        <div class="text-base text-cocoaSoft mt-1">분</div>
+                    </div>
+                    <div class="bg-creamLight border-2 border-cocoa rounded-2xl p-4 sm:p-5">
+                        <div id="seconds" class="text-4xl sm:text-5xl text-[#c25b6e] leading-tight">00</div>
+                        <div class="text-base text-cocoaSoft mt-1">초</div>
+                    </div>
+                </div>
+
+                <!-- 1월 4일 당일 축하 배너 -->
+                <div id="todayBanner" class="hidden py-5">
+                    <div class="flex justify-center mb-4">
+                        <svg class="cute-icon w-20 h-20" viewBox="0 0 80 80" fill="none">
+                            <rect x="16" y="34" width="48" height="32" rx="10" fill="#f7c6d0" stroke="#5a3e28" stroke-width="3.5"/>
+                            <path d="M16 48H64" stroke="#fffdf5" stroke-width="6"/>
+                            <rect x="36" y="18" width="8" height="16" rx="3" fill="#ffe082" stroke="#5a3e28" stroke-width="3"/>
+                            <path d="M40 8C44 12 44 16 40 18C36 16 36 12 40 8Z" fill="#ffb770" stroke="#5a3e28" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <p class="text-3xl sm:text-4xl text-[#d97724] mb-3">
+                        오늘은 기다리던 팝플의 날!
+                    </p>
+                    <p class="text-lg text-cocoaSoft">
+                        1월 4일, 팝콘플래닛 친구들과 가장 즐겁고 따뜻한 하루를 보내세요!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 축하 방명록 (포스트잇 보드 - 초기 예시 없음) -->
+    <section id="guestbook" class="py-16 px-4 sm:px-6 border-t-2 border-cocoa/15">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="badge-text inline-block bg-pastelPink border-2 border-cocoa px-4 py-1.5 rounded-full text-sm sm:text-base mb-4">포스트잇 보드</span>
+                <h2 class="text-3xl sm:text-4xl text-cocoa mb-3 flex items-center justify-center gap-3">
+                    <svg class="cute-icon w-8 h-8" viewBox="0 0 64 64" fill="none">
+                        <rect x="12" y="10" width="40" height="44" rx="8" fill="#ffe082" stroke="#5a3e28" stroke-width="3.5"/>
+                        <path d="M22 24H42M22 34H42M22 44H34" stroke="#5a3e28" stroke-width="3.5" stroke-linecap="round"/>
+                    </svg>
+                    <span>팝플의 날 축하 방명록</span>
+                </h2>
+                <p class="text-cocoaSoft text-base sm:text-lg">친구들에게 축하 한마디를 남겨보세요! 메시지는 브라우저에 자동 저장됩니다.</p>
+            </div>
+
+            <!-- 방명록 입력 폼 -->
+            <form id="guestbookForm" class="hand-card rounded-[2rem] p-6 sm:p-8 mb-12 max-w-2xl mx-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+                    <input id="gbNickname" type="text" maxlength="12" placeholder="닉네임 (최대 12자)" required
+                        class="sm:col-span-1 px-4 py-3.5 rounded-2xl bg-creamLight border-2 border-cocoa/40 focus:border-cocoa focus:outline-none text-base text-cocoa placeholder:text-cocoaSoft/60">
+                    <input id="gbMessage" type="text" maxlength="100" placeholder="축하 메시지를 적어주세요! (최대 100자)" required
+                        class="sm:col-span-2 px-4 py-3.5 rounded-2xl bg-creamLight border-2 border-cocoa/40 focus:border-cocoa focus:outline-none text-base text-cocoa placeholder:text-cocoaSoft/60">
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 text-base text-cocoaSoft">
+                        <span>색상:</span>
+                        <button type="button" data-color="bg-[#ffe89e]" title="버터 노랑" class="color-choice w-8 h-8 rounded-full bg-[#ffe89e] border-2 border-cocoa ring-2 ring-offset-2 ring-cocoa transition-transform hover:scale-110"></button>
+                        <button type="button" data-color="bg-[#f9d1da]" title="파스텔 핑크" class="color-choice w-8 h-8 rounded-full bg-[#f9d1da] border-2 border-cocoa transition-transform hover:scale-110"></button>
+                        <button type="button" data-color="bg-[#c9e3f7]" title="파스텔 블루" class="color-choice w-8 h-8 rounded-full bg-[#c9e3f7] border-2 border-cocoa transition-transform hover:scale-110"></button>
+                        <button type="button" data-color="bg-[#cbead0]" title="파스텔 민트" class="color-choice w-8 h-8 rounded-full bg-[#cbead0] border-2 border-cocoa transition-transform hover:scale-110"></button>
+                        <button type="button" data-color="bg-[#e3daf7]" title="파스텔 라벤더" class="color-choice w-8 h-8 rounded-full bg-[#e3daf7] border-2 border-cocoa transition-transform hover:scale-110"></button>
+                    </div>
+                    <button type="submit" class="hand-btn w-full sm:w-auto px-7 py-3 rounded-full bg-pastelMint hover:bg-[#a6dab2] text-cocoa text-lg">
+                        메모 붙이기
+                    </button>
+                </div>
+            </form>
+
+            <!-- 빈 상태 안내 -->
+            <div id="guestbookEmpty" class="hand-card-sm rounded-3xl text-center py-12 px-6 max-w-xl mx-auto">
+                <div class="flex justify-center mb-4">
+                    <svg class="cute-icon w-16 h-16" viewBox="0 0 64 64" fill="none">
+                        <rect x="8" y="16" width="48" height="34" rx="8" fill="#f7c6d0" stroke="#5a3e28" stroke-width="3.5"/>
+                        <path d="M10 20L32 36L54 20" stroke="#5a3e28" stroke-width="3.5" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <p class="text-xl text-cocoa mb-1">아직 등록된 축하 메시지가 없어요.</p>
+                <p class="text-base text-cocoaSoft">첫 번째 포스트잇의 주인공이 되어보세요!</p>
+            </div>
+
+            <!-- 포스트잇 목록 -->
+            <div id="notesBoard" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- 3. 사용자 참여형 퀴즈 만들기 & 풀기 ('O/X' 및 '객관식') -->
+    <section id="quiz" class="py-16 px-4 sm:px-6 border-t-2 border-cocoa/15">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-9">
+                <span class="badge-text inline-block bg-pastelLavender border-2 border-cocoa px-4 py-1.5 rounded-full text-sm sm:text-base mb-4">함께 출제하고 풀기</span>
+                <h2 class="text-3xl sm:text-4xl text-cocoa mb-3 flex items-center justify-center gap-3">
+                    <svg class="cute-icon w-8 h-8" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="32" r="24" fill="#d8ccf2" stroke="#5a3e28" stroke-width="3.5"/>
+                        <path d="M25 25C25 20.5 28 18 32.5 18C37 18 40 20.5 40 24.5C40 29 32 30 32 35" stroke="#5a3e28" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="32" cy="44" r="3" fill="#5a3e28"/>
+                    </svg>
+                    <span>팝플 퀴즈 만들기 & 풀기</span>
+                </h2>
+                <p class="text-cocoaSoft text-base sm:text-lg">O/X 또는 객관식으로 직접 퀴즈를 등록하고 모두 함께 풀어보세요!</p>
+            </div>
+
+            <!-- 탭 버튼 -->
+            <div class="flex flex-wrap justify-center gap-4 mb-9">
+                <button id="tabPlayBtn" type="button" onclick="switchQuizTab('play')" class="hand-btn px-7 py-3 rounded-full text-lg sm:text-xl bg-pastelOrange text-cocoa">
+                    퀴즈 풀기 (<span id="quizCountBadge">0</span>)
+                </button>
+                <button id="tabCreateBtn" type="button" onclick="switchQuizTab('create')" class="hand-btn px-7 py-3 rounded-full text-lg sm:text-xl bg-paperWhite text-cocoaSoft hover:bg-creamLight">
+                    퀴즈 만들기
+                </button>
+            </div>
+
+            <!-- 퀴즈 풀기 영역 -->
+            <div id="quizPlayTab" class="hand-card rounded-[2rem] p-6 sm:p-9">
+                <!-- 빈 상태 안내 -->
+                <div id="quizEmpty" class="text-center py-12 px-4">
+                    <div class="flex justify-center mb-4">
+                        <svg class="cute-icon w-16 h-16" viewBox="0 0 64 64" fill="none">
+                            <rect x="10" y="14" width="44" height="36" rx="10" fill="#ffe082" stroke="#5a3e28" stroke-width="3.5"/>
+                            <circle cx="24" cy="30" r="2.8" fill="#5a3e28"/>
+                            <circle cx="40" cy="30" r="2.8" fill="#5a3e28"/>
+                            <path d="M26 40C29 42 35 42 38 40" stroke="#5a3e28" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <p class="text-2xl text-cocoa mb-2">아직 등록된 퀴즈가 없어요!</p>
+                    <p class="text-base text-cocoaSoft mb-6">첫 번째 퀴즈를 출제해서 친구들과 함께 풀어보세요.</p>
+                    <button type="button" onclick="switchQuizTab('create')" class="hand-btn px-7 py-3 rounded-full bg-pastelYellow text-cocoa text-lg">
+                        퀴즈 만들러 가기
+                    </button>
+                </div>
+
+                <!-- 퀴즈 리스트 -->
+                <div id="quizList" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+
+                <!-- 선택된 퀴즈 풀기 화면 -->
+                <div id="quizSolver" class="hidden">
+                    <div class="flex items-center justify-between gap-3 mb-7 pb-4 border-b-2 border-cocoa/15">
+                        <span id="solverAuthor" class="badge-text bg-creamLight border-2 border-cocoa px-4 py-1.5 rounded-full text-base text-cocoa"></span>
+                        <button type="button" onclick="closeQuizSolver()" class="hand-btn px-4 py-1.5 rounded-full bg-paperWhite text-cocoa text-base">
+                            목록으로
+                        </button>
+                    </div>
+                    <h3 id="solverQuestion" class="text-2xl sm:text-3xl text-cocoa text-center mb-8 px-2"></h3>
+
+                    <!-- 보기 버튼 영역 -->
+                    <div id="solverOptions" class="grid gap-4 max-w-xl mx-auto mb-7"></div>
+
+                    <!-- 정답/오답 피드백 -->
+                    <div id="solverFeedback" class="hidden rounded-2xl border-2 border-cocoa p-5 text-center card-body">
+                        <p id="solverFeedbackTitle" class="text-2xl mb-2"></p>
+                        <p id="solverFeedbackDesc" class="text-base text-cocoaSoft"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 퀴즈 만들기 영역 -->
+            <div id="quizCreateTab" class="hidden hand-card rounded-[2rem] p-6 sm:p-9">
+                <form id="quizCreateForm" class="space-y-6 max-w-2xl mx-auto">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-base text-cocoa mb-2">출제자 닉네임 *</label>
+                            <input id="qAuthor" type="text" maxlength="12" required placeholder="예: 퀴즈왕팝콘"
+                                class="w-full px-4 py-3.5 rounded-2xl bg-creamLight border-2 border-cocoa/40 focus:border-cocoa focus:outline-none text-base text-cocoa">
+                        </div>
+                        <div>
+                            <label class="block text-base text-cocoa mb-2">퀴즈 유형 *</label>
+                            <select id="qType" onchange="toggleQuizTypeFields()"
+                                class="w-full px-4 py-3.5 rounded-2xl bg-creamLight border-2 border-cocoa/40 focus:border-cocoa focus:outline-none text-base text-cocoa cursor-pointer">
+                                <option value="ox">O/X</option>
+                                <option value="mc">객관식</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-base text-cocoa mb-2">질문 *</label>
+                        <textarea id="qQuestion" rows="2" maxlength="150" required placeholder="친구들에게 낼 재미있는 질문을 적어주세요!"
+                            class="w-full px-4 py-3.5 rounded-2xl bg-creamLight border-2 border-cocoa/40 focus:border-cocoa focus:outline-none text-base text-cocoa resize-none card-body"></textarea>
+                    </div>
+
+                    <!-- O/X 정답 선택 -->
+                    <div id="oxAnswerField">
+                        <label class="block text-base text-cocoa mb-2">정답 선택 *</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="oxCorrect" value="O" checked class="peer hidden">
+                                <div class="py-4 text-center text-2xl rounded-2xl bg-creamLight border-2 border-cocoa/30 peer-checked:bg-pastelBlue peer-checked:border-cocoa transition-all">
+                                    O
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="oxCorrect" value="X" class="peer hidden">
+                                <div class="py-4 text-center text-2xl rounded-2xl bg-creamLight border-2 border-cocoa/30 peer-checked:bg-pastelPink peer-checked:border-cocoa transition-all">
+                                    X
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 객관식 (4개의 선택지 입력) -->
+                    <div id="mcAnswerField" class="hidden space-y-4">
+                        <label class="block text-base text-cocoa">객관식 보기 4개 입력 *</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <input id="mcOpt0" type="text" maxlength="40" placeholder="1번 보기" class="px-4 py-3 rounded-2xl bg-creamLight border-2 border-cocoa/40 focus:border-cocoa focus:outline-none text-base text-cocoa">
+                            <input id="mcOpt1" type="text" maxlength="40" placeholder="2번 보기" class="px-4 py-3 rounded-2xl bg-creamLight border-2 border-cocoa/40 focus:border-cocoa focus:outline-none text-base text-cocoa">
+                            <input id="mcOpt2" type="text" maxlength="40" placeholder="3번 보기" class="px-4 py-3 rounded-2xl bg-creamLight border-2 border-cocoa/40 focus:border-cocoa focus:outline-none text-base text-cocoa">
+                            <input id="mcOpt3" type="text" maxlength="40" placeholder="4번 보기" class="px-4 py-3 rounded-2xl bg-creamLight border-2 border-cocoa/40 focus:border-cocoa focus:outline-none text-base text-cocoa">
+                        </div>
+                        <div>
+                            <label class="block text-base text-cocoa mb-2">정답 번호 *</label>
+                            <select id="mcCorrect" class="w-full px-4 py-3.5 rounded-2xl bg-creamLight border-2 border-cocoa/40 focus:border-cocoa focus:outline-none text-base text-cocoa cursor-pointer">
+                                <option value="0">1번</option>
+                                <option value="1">2번</option>
+                                <option value="2">3번</option>
+                                <option value="3">4번</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-base text-cocoa mb-2">해설 (선택)</label>
+                        <input id="qExplanation" type="text" maxlength="150" placeholder="정답인 이유를 적어주면 더 재미있어요!"
+                            class="w-full px-4 py-3.5 rounded-2xl bg-creamLight border-2 border-cocoa/40 focus:border-cocoa focus:outline-none text-base text-cocoa">
+                    </div>
+
+                    <button type="submit" class="hand-btn w-full py-4 rounded-full bg-pastelOrange hover:bg-[#ffa754] text-cocoa text-xl">
+                        퀴즈 등록하기
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 미니 게임 10종 + 게임별 TOP 5 랭킹 보드 (초기화 기능 없음) -->
+    <section id="games" class="py-16 px-4 sm:px-6 border-t-2 border-cocoa/15">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-9">
+                <span class="badge-text inline-block bg-pastelBlue border-2 border-cocoa px-4 py-1.5 rounded-full text-sm sm:text-base mb-4">미니 아케이드</span>
+                <h2 class="text-3xl sm:text-4xl text-cocoa mb-3 flex items-center justify-center gap-3">
+                    <svg class="cute-icon w-8 h-8" viewBox="0 0 64 64" fill="none">
+                        <rect x="8" y="18" width="48" height="28" rx="14" fill="#ffe082" stroke="#5a3e28" stroke-width="3.5"/>
+                        <path d="M22 27V37M17 32H27" stroke="#5a3e28" stroke-width="3.5" stroke-linecap="round"/>
+                        <circle cx="42" cy="29" r="3" fill="#5a3e28"/>
+                        <circle cx="48" cy="35" r="3" fill="#5a3e28"/>
+                    </svg>
+                    <span>팝플 미니 게임 10종</span>
+                </h2>
+                <p class="text-cocoaSoft text-base sm:text-lg">닉네임을 입력하고 게임을 플레이하면 게임별 TOP 5 랭킹에 자동 기록돼요!</p>
+            </div>
+
+            <!-- 플레이어 닉네임 입력 -->
+            <div class="max-w-md mx-auto mb-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <label for="playerNickname" class="text-base text-cocoa whitespace-nowrap">도전자 닉네임:</label>
+                <input id="playerNickname" type="text" maxlength="12" value="팝플친구" placeholder="닉네임 입력"
+                    class="w-full sm:w-56 px-4 py-2.5 rounded-full bg-paperWhite border-2 border-cocoa text-center text-base text-cocoa focus:outline-none">
+            </div>
+
+            <!-- 10종 게임 선택 버튼 그리드 -->
+            <div id="gameSelectorGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-9"></div>
+
+            <!-- 게임 스테이지 & TOP 5 랭킹 보드 -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                <!-- 왼쪽 2칸: 게임 실행 영역 -->
+                <div class="lg:col-span-2 hand-card rounded-[2rem] p-5 sm:p-7">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-cocoa/15">
+                        <div>
+                            <h3 id="activeGameTitle" class="text-xl sm:text-2xl text-cocoa">팝콘팡팡잡기 (떨어지는 팝콘 받기)</h3>
+                            <p id="activeGameDesc" class="text-sm sm:text-base text-cocoaSoft mt-1">30초 동안 팝콘을 잡고 폭탄을 피하세요!</p>
+                        </div>
+                        <div class="badge-text bg-creamLight border-2 border-cocoa px-4 py-1.5 rounded-full text-base text-cocoa whitespace-nowrap">
+                            <span id="gameHudText">준비 완료</span>
+                        </div>
+                    </div>
+
+                    <!-- 동적 게임 무대 -->
+                    <div id="gameStage" class="w-full min-h-[340px] sm:min-h-[380px] bg-creamLight border-2 border-cocoa rounded-3xl overflow-hidden relative flex flex-col items-center justify-center p-4"></div>
+                </div>
+
+                <!-- 오른쪽 1칸: 게임별 TOP 5 랭킹 보드 (초기화 기능 없음) -->
+                <div class="hand-card rounded-[2rem] p-6">
+                    <div class="flex items-center gap-2.5 pb-4 mb-4 border-b-2 border-cocoa/15">
+                        <svg class="cute-icon w-7 h-7" viewBox="0 0 64 64" fill="none">
+                            <path d="M18 14H46V28C46 36 39.8 42 32 42C24.2 42 18 36 18 28V14Z" fill="#ffe082" stroke="#5a3e28" stroke-width="3.5" stroke-linejoin="round"/>
+                            <path d="M18 20H10C10 28 13 31 18 31" stroke="#5a3e28" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M46 20H54C54 28 51 31 46 31" stroke="#5a3e28" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M32 42V50M22 52H42" stroke="#5a3e28" stroke-width="3.5" stroke-linecap="round"/>
+                        </svg>
+                        <div>
+                            <h3 class="text-xl text-cocoa">TOP 5 랭킹</h3>
+                            <p id="rankingGameLabel" class="text-sm text-cocoaSoft">팝콘팡팡잡기</p>
+                        </div>
+                    </div>
+                    <div id="rankingList" class="space-y-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 디지털 티켓 발급기 + PNG 다운로드 기능 -->
+    <section id="ticket" class="py-16 px-4 sm:px-6 border-t-2 border-cocoa/15">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-9">
+                <span class="badge-text inline-block bg-pastelPeach border-2 border-cocoa px-4 py-1.5 rounded-full text-sm sm:text-base mb-4">나만의 기념 티켓</span>
+                <h2 class="text-3xl sm:text-4xl text-cocoa mb-3 flex items-center justify-center gap-3">
+                    <svg class="cute-icon w-8 h-8" viewBox="0 0 64 64" fill="none">
+                        <rect x="6" y="16" width="52" height="32" rx="8" fill="#ffb770" stroke="#5a3e28" stroke-width="3.5"/>
+                        <path d="M42 16V48" stroke="#5a3e28" stroke-width="3" stroke-dasharray="5 4"/>
+                        <circle cx="24" cy="32" r="6" fill="#ffe082" stroke="#5a3e28" stroke-width="2.5"/>
+                    </svg>
+                    <span>팝플의 날 디지털 티켓</span>
+                </h2>
+                <p class="text-cocoaSoft text-base sm:text-lg">닉네임을 입력하면 사람마다 고유한 티켓 번호와 행운의 아이템(24종)이 매칭돼요!</p>
+            </div>
+
+            <!-- 닉네임 입력 & 발급/다운로드 버튼 -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-2xl mx-auto mb-10">
+                <input id="ticketNickname" type="text" maxlength="12" placeholder="티켓에 새길 닉네임 입력"
+                    class="w-full sm:flex-1 px-5 py-3.5 rounded-full bg-paperWhite border-2 border-cocoa text-lg text-cocoa text-center sm:text-left focus:outline-none">
+                <button type="button" onclick="generateTicket(true)" class="hand-btn w-full sm:w-auto whitespace-nowrap px-7 py-3.5 rounded-full bg-pastelOrange hover:bg-[#ffa754] text-cocoa text-lg">
+                    티켓 발급하기
+                </button>
+                <button type="button" onclick="downloadTicketPNG()" class="hand-btn w-full sm:w-auto whitespace-nowrap px-7 py-3.5 rounded-full bg-pastelMint hover:bg-[#a6dab2] text-cocoa text-lg">
+                    티켓 이미지 저장(PNG)
+                </button>
+            </div>
+
+            <!-- 티켓 미리보기 카드 -->
+            <div id="ticketPreview" class="max-w-2xl mx-auto transition-transform duration-200">
+                <div class="ticket-shell hand-card rounded-3xl overflow-hidden flex flex-col sm:flex-row">
+                    <!-- 왼쪽 메인 티켓 -->
+                    <div class="flex-1 p-6 sm:p-8 bg-paperWhite flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs tracking-widest text-[#5a3e28] bg-[#f6ebc3] border-2 border-[#5a3e28] px-3 py-1 rounded-full">POPCORN PLANET DAY</span>
+                                <!-- 히어로 섹션 팝콘 SVG와 100% 동일한 그림이 삽입되는 컨테이너 -->
+                                <div id="ticketPopcornSlot" class="w-12 h-12 flex items-center justify-center shrink-0"></div>
+                            </div>
+                            <h3 class="text-3xl sm:text-4xl text-[#5a3e28] mb-1 leading-[1.35]">1월 4일 팝플의 날</h3>
+                            <p class="text-[#7c5c41] text-base leading-[1.65]">기념일 공식 입장권 · SPECIAL PASS</p>
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t-2 border-dashed border-[#5a3e28]/30 flex items-end justify-between gap-4">
+                            <div>
+                                <p class="text-xs text-[#7c5c41] mb-0.5">닉네임</p>
+                                <p id="ticketOwnerName" class="text-2xl text-[#5a3e28] leading-[1.35]">멋진 팝플 친구</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs text-[#7c5c41] mb-0.5">티켓 번호</p>
+                                <p id="ticketNumber" class="text-base text-[#5a3e28] leading-[1.35]">#PP-0104-2026</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 오른쪽 행운의 아이템 & 운세 -->
+                    <div class="sm:w-60 bg-pastelYellow p-7 flex flex-col justify-center items-center text-center border-t-2 sm:border-t-0 sm:border-l-2 border-dashed border-cocoa">
+                        <span class="badge-text bg-paperWhite border-2 border-cocoa px-3 py-1 rounded-full text-xs text-cocoa mb-4">오늘의 팝플 운세</span>
+                        <div class="mb-3">
+                            <svg class="cute-icon w-12 h-12" viewBox="0 0 64 64" fill="none">
+                                <path d="M32 8L39 23L56 25L43 37L47 54L32 45L17 54L21 37L8 25L25 23L32 8Z" fill="#fffdf5" stroke="#5a3e28" stroke-width="3.5" stroke-linejoin="round"/>
+                                <circle cx="27" cy="33" r="2.2" fill="#5a3e28"/>
+                                <circle cx="37" cy="33" r="2.2" fill="#5a3e28"/>
+                            </svg>
+                        </div>
+                        <p class="text-xs text-cocoaSoft mb-1">행운의 아이템</p>
+                        <p id="fortuneItem" class="text-xl text-cocoa mb-2">반짝이는 망원경</p>
+                        <p id="fortuneText" class="text-sm text-cocoaSoft leading-[1.6]">호기심이 행운을 불러와요! 새로운 과학 기사를 읽어보세요.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5.5. 팝플 채팅방 & 내 닉네임 표시 -->
+    <section id="chat" class="py-16 px-4 sm:px-6 border-t-2 border-cocoa/15">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-9">
+                <span class="badge-text inline-block bg-pastelMint border-2 border-cocoa px-4 py-1.5 rounded-full text-sm sm:text-base mb-4">자유 소통 공간</span>
+                <!-- 현재 내 닉네임 & 프사 등록 바 -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b-2 border-cocoa/15">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <button type="button" onclick="openMyProfile()" title="내 정보 보기" class="chat-avatar-btn rounded-full">
+                            <img id="chatMyAvatarPreview" src="" alt="내 프사" class="w-11 h-11 rounded-full border-2 border-cocoa object-cover bg-creamLight">
+                        </button>
+                        <div class="leading-[1.5]">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="badge-text bg-pastelYellow border-2 border-cocoa px-3 py-0.5 rounded-full text-xs text-cocoa">내 닉네임</span>
+                                <span id="currentChatNickBadge" class="text-xl text-cocoa">팝플친구</span>
+                                <span id="chatLiveClock" class="badge-text bg-creamLight border border-cocoa/50 px-2.5 py-0.5 rounded-full text-xs text-cocoaSoft">00:00:00</span>
+                            </div>
+                            <div class="flex items-center gap-2 mt-1">
+                                <label class="cursor-pointer inline-flex items-center gap-1 text-xs bg-pastelLavender border border-cocoa px-2.5 py-0.5 rounded-full text-cocoa hover:bg-[#cbbbf0]">
+                                    <span>프사 등록/변경</span>
+                                    <input id="chatAvatarFileInput" type="file" accept="image/*" class="hidden">
+                                </label>
+                                <span class="text-xs text-cocoaSoft">프사를 누르면 정보와 한마디 창이 열려요</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input id="chatNicknameInput" type="text" maxlength="12" value="팝플친구" placeholder="닉네임 변경"
+                            class="w-36 sm:w-44 px-3.5 py-2 rounded-full bg-creamLight border-2 border-cocoa/40 focus:border-cocoa focus:outline-none text-base text-cocoa text-center">
+                        <button type="button" onclick="applyChatNickname()" class="hand-btn px-4 py-2 rounded-full bg-pastelBlue hover:bg-[#a3cef0] text-cocoa text-sm whitespace-nowrap">
+                            적용
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 채팅 메시지 목록 -->
+                <div id="chatMessages" class="h-72 sm:h-80 overflow-y-auto bg-creamLight border-2 border-cocoa rounded-2xl p-4 space-y-3 mb-5">
+                    <!-- JS로 렌더링 -->
+                </div>
+
+                <!-- 채팅 입력 폼 -->
+                <form id="chatForm" class="flex flex-col sm:flex-row gap-3">
+                    <input id="chatMessageInput" type="text" maxlength="120" placeholder="메시지를 입력하세요... (최대 120자)" required
+                        class="flex-1 px-5 py-3.5 rounded-full bg-paperWhite border-2 border-cocoa/40 focus:border-cocoa focus:outline-none text-base text-cocoa placeholder:text-cocoaSoft/60">
+                    <button type="submit" class="hand-btn px-8 py-3.5 rounded-full bg-pastelOrange hover:bg-[#ffa754] text-cocoa text-lg whitespace-nowrap">
+                        전송하기
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 프로필 정보 & 한마디 남기기 모달 -->
+    <div id="profileModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop" onclick="if(event.target === this) closeProfileModal()">
+        <div class="hand-card rounded-[2rem] bg-paperWhite w-full max-w-md p-6 sm:p-7 max-h-[88vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3 mb-4 pb-3 border-b-2 border-cocoa/15">
+                <div class="flex items-center gap-3.5">
+                    <img id="pmAvatar" src="" alt="프로필 사진" class="w-16 h-16 rounded-full border-2 border-cocoa object-cover bg-creamLight shrink-0">
+                    <div class="leading-[1.5]">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 id="pmNickname" class="text-2xl text-cocoa">팝플친구</h3>
+                            <span id="pmProviderBadge" class="badge-text px-2.5 py-0.5 rounded-full border border-cocoa text-xs bg-pastelBlue">구글</span>
+                        </div>
+                        <p id="pmAccountId" class="text-sm text-cocoaSoft break-all">user@gmail.com</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeProfileModal()" class="w-8 h-8 rounded-full bg-creamLight border-2 border-cocoa hover:bg-pastelPink text-cocoa text-sm shrink-0">✕</button>
+            </div>
+
+            <!-- 활동 통계 -->
+            <div class="grid grid-cols-3 gap-2.5 text-center mb-5">
+                <div class="bg-creamLight border-2 border-cocoa/30 rounded-2xl py-2.5 px-2 leading-[1.45]">
+                    <div id="pmStatGb" class="text-xl text-cocoa">0</div>
+                    <div class="text-xs text-cocoaSoft">방명록</div>
+                </div>
+                <div class="bg-creamLight border-2 border-cocoa/30 rounded-2xl py-2.5 px-2 leading-[1.45]">
+                    <div id="pmStatQuiz" class="text-xl text-cocoa">0</div>
+                    <div class="text-xs text-cocoaSoft">퀴즈</div>
+                </div>
+                <div class="bg-creamLight border-2 border-cocoa/30 rounded-2xl py-2.5 px-2 leading-[1.45]">
+                    <div id="pmStatGame" class="text-xl text-cocoa">0</div>
+                    <div class="text-xs text-cocoaSoft">게임기록</div>
+                </div>
+            </div>
+
+            <!-- 한마디 남기기 -->
+            <div class="mb-4">
+                <h4 class="text-lg text-cocoa mb-2">이 친구에게 남긴 말</h4>
+                <div id="pmNotesList" class="space-y-2 max-h-40 overflow-y-auto mb-3 pr-1 leading-[1.6]"></div>
+                <form id="pmNoteForm" class="flex gap-2">
+                    <input id="pmNoteInput" type="text" required maxlength="80" placeholder="따뜻한 한마디를 남겨보세요!"
+                        class="flex-1 px-4 py-2.5 rounded-full bg-creamLight border-2 border-cocoa/40 focus:border-cocoa focus:outline-none text-sm text-cocoa">
+                    <button type="submit" class="hand-btn px-4 py-2.5 rounded-full bg-pastelMint hover:bg-[#a6dab2] text-cocoa text-sm whitespace-nowrap">남기기</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 -->
+    <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full bg-[#5a3e28] text-[#fbf3d5] text-base border-2 border-[#5a3e28] shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+    <script>
+        function showToast(message) {
+            const box = document.getElementById('toastBox');
+            if (!box) return;
+            box.textContent = message;
+            box.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                box.classList.add('opacity-0', 'pointer-events-none');
+            }, 2400);
+        }
+
+        // --- 5. 디지털 티켓 발급기 (히어로 팝콘 SVG 100% 동일 복사 + PNG 다운로드) ---
+        function syncTicketPopcornIcon() {
+            const heroSvg = document.getElementById('heroPopcornSvg');
+            const slot = document.getElementById('ticketPopcornSlot');
+            if (!heroSvg || !slot) return;
+            const cloned = heroSvg.cloneNode(true);
+            cloned.removeAttribute('id');
+            cloned.setAttribute('width', '48');
+            cloned.setAttribute('height', '48');
+            cloned.setAttribute('class', 'w-12 h-12');
+            slot.innerHTML = '';
+            slot.appendChild(cloned);
+        }
+        syncTicketPopcornIcon();
+
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag]));
+        }
+
+        function hashString(str) {
+            let hash = 2166136261;
+            for (let i = 0; i < str.length; i++) {
+                hash ^= str.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            return Math.abs(hash);
+        }
+
+        function fireConfetti() {
+            if (typeof confetti !== 'function') return;
+            const colors = ['#ffe082', '#ffb770', '#f7c6d0', '#b8d8f2', '#bce3c5'];
+            confetti({ particleCount: 80, spread: 75, origin: { y: 0.6 }, colors });
+        }
+
+        document.getElementById('confettiBtn').addEventListener('click', () => {
+            fireConfetti();
+            showToast('축하 폭죽이 팡팡 터졌어요!');
+        });
+
+        // --- 1. 실시간 D-Day 카운트다운 ---
+        function updateCountdown() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const isPopDay = (now.getMonth() === 0 && now.getDate() === 4);
+
+            const timerGrid = document.getElementById('timerGrid');
+            const todayBanner = document.getElementById('todayBanner');
+            const titleEl = document.getElementById('countdownTitle');
+            const subEl = document.getElementById('countdownSubtitle');
+
+            if (isPopDay) {
+                timerGrid.classList.add('hidden');
+                titleEl.classList.add('hidden');
+                subEl.textContent = `${year}년 1월 4일`;
+                todayBanner.classList.remove('hidden');
+                return;
+            }
+
+            let target = new Date(year, 0, 4, 0, 0, 0);
+            if (now >= target) target = new Date(year + 1, 0, 4, 0, 0, 0);
+
+            const diff = target - now;
+            document.getElementById('days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+            document.getElementById('hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // --- 2. 축하 방명록 (예시 데이터 없음, 개별 삭제 가능) ---
+        const GB_KEY = 'popple_day_gb_clean_v3';
+        let selectedColor = 'bg-[#ffe89e]';
+
+        document.querySelectorAll('.color-choice').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.color-choice').forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-cocoa'));
+                btn.classList.add('ring-2', 'ring-offset-2', 'ring-cocoa');
+                selectedColor = btn.dataset.color;
+            });
+        });
+
+        function loadNotes() {
+            try { return JSON.parse(localStorage.getItem(GB_KEY) || '[]'); } catch (e) { return []; }
+        }
+        function saveNotes(notes) {
+            try { localStorage.setItem(GB_KEY, JSON.stringify(notes)); } catch (e) {}
+        }
+        function deleteNote(id) {
+            saveNotes(loadNotes().filter(n => n.id !== id));
+            renderNotes();
+            showToast('메모가 삭제되었어요.');
+        }
+
+        function renderNotes() {
+            const board = document.getElementById('notesBoard');
+            const empty = document.getElementById('guestbookEmpty');
+            const notes = loadNotes();
+            if (notes.length === 0) {
+                board.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+            board.innerHTML = notes.map(note => `
+                <div class="note-card ${note.color} border-2 border-cocoa rounded-2xl p-5 shadow-sm transition-transform relative flex flex-col justify-between min-h-[168px] card-body">
+                    <button type="button" onclick="deleteNote(${note.id})" title="삭제" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-paperWhite border-2 border-cocoa hover:bg-pastelPink text-cocoa text-xs flex items-center justify-center transition-colors">✕</button>
+                    <p class="text-cocoa text-base break-words mb-4 pr-6">"${escapeHTML(note.message)}"</p>
+                    <div class="flex items-center justify-between pt-2.5 border-t border-cocoa/20 text-sm text-cocoaSoft">
+                        <span>- ${escapeHTML(note.nickname)}</span>
+                        <span>${escapeHTML(note.date || '')}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('guestbookForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nickEl = document.getElementById('gbNickname');
+            const msgEl = document.getElementById('gbMessage');
+            const nickname = nickEl.value.trim();
+            const message = msgEl.value.trim();
+            if (!nickname || !message) return;
+
+            const today = new Date();
+            const notes = loadNotes();
+            notes.unshift({
+                id: Date.now(),
+                nickname,
+                message,
+                color: selectedColor,
+                date: `${today.getMonth() + 1}/${today.getDate()}`
+            });
+            saveNotes(notes);
+            renderNotes();
+            nickEl.value = '';
+            msgEl.value = '';
+            showToast('축하 포스트잇이 붙었어요!');
+        });
+        renderNotes();
+
+        // --- 3. 사용자 참여형 퀴즈 ('O/X' 및 '객관식') ---
+        const QUIZ_KEY = 'popple_day_quizzes_v3';
+        function loadQuizzes() {
+            try { return JSON.parse(localStorage.getItem(QUIZ_KEY) || '[]'); } catch (e) { return []; }
+        }
+        function saveQuizzes(list) {
+            try { localStorage.setItem(QUIZ_KEY, JSON.stringify(list)); } catch (e) {}
+        }
+
+        function switchQuizTab(tab) {
+            const playTab = document.getElementById('quizPlayTab');
+            const createTab = document.getElementById('quizCreateTab');
+            const playBtn = document.getElementById('tabPlayBtn');
+            const createBtn = document.getElementById('tabCreateBtn');
+
+            if (tab === 'play') {
+                playTab.classList.remove('hidden');
+                createTab.classList.add('hidden');
+                playBtn.className = 'hand-btn px-7 py-3 rounded-full text-lg sm:text-xl bg-pastelOrange text-cocoa';
+                createBtn.className = 'hand-btn px-7 py-3 rounded-full text-lg sm:text-xl bg-paperWhite text-cocoaSoft hover:bg-creamLight';
+                closeQuizSolver();
+                renderQuizList();
+            } else {
+                playTab.classList.add('hidden');
+                createTab.classList.remove('hidden');
+                createBtn.className = 'hand-btn px-7 py-3 rounded-full text-lg sm:text-xl bg-pastelOrange text-cocoa';
+                playBtn.className = 'hand-btn px-7 py-3 rounded-full text-lg sm:text-xl bg-paperWhite text-cocoaSoft hover:bg-creamLight';
+            }
+        }
+
+        function toggleQuizTypeFields() {
+            const type = document.getElementById('qType').value;
+            const oxField = document.getElementById('oxAnswerField');
+            const mcField = document.getElementById('mcAnswerField');
+            const mcInputs = [0, 1, 2, 3].map(i => document.getElementById(`mcOpt${i}`));
+            if (type === 'ox') {
+                oxField.classList.remove('hidden');
+                mcField.classList.add('hidden');
+                mcInputs.forEach(el => el.required = false);
+            } else {
+                oxField.classList.add('hidden');
+                mcField.classList.add('hidden');
+                mcField.classList.remove('hidden');
+                mcInputs.forEach(el => el.required = true);
+            }
+        }
+
+        function deleteQuiz(id, e) {
+            e.stopPropagation();
+            saveQuizzes(loadQuizzes().filter(q => q.id !== id));
+            renderQuizList();
+            showToast('퀴즈가 삭제되었어요.');
+        }
+
+        function renderQuizList() {
+            const quizzes = loadQuizzes();
+            document.getElementById('quizCountBadge').textContent = quizzes.length;
+            const empty = document.getElementById('quizEmpty');
+            const listEl = document.getElementById('quizList');
+
+            if (quizzes.length === 0) {
+                empty.classList.remove('hidden');
+                listEl.innerHTML = '';
+                return;
+            }
+            empty.classList.add('hidden');
+            listEl.innerHTML = quizzes.map(q => `
+                <div onclick="openQuizSolver(${q.id})" class="cursor-pointer bg-creamLight hover:bg-pastelYellow/60 border-2 border-cocoa rounded-2xl p-5 text-left transition-all relative card-body">
+                    <button type="button" onclick="deleteQuiz(${q.id}, event)" title="삭제" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-paperWhite border-2 border-cocoa hover:bg-pastelPink text-cocoa text-xs flex items-center justify-center">✕</button>
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="badge-text px-3 py-0.5 rounded-full text-xs border border-cocoa ${q.type === 'ox' ? 'bg-pastelBlue' : 'bg-pastelLavender'}">
+                            ${q.type === 'ox' ? 'O/X' : '객관식'}
+                        </span>
+                        <span class="text-sm text-cocoaSoft">출제: ${escapeHTML(q.author)}</span>
+                    </div>
+                    <h4 class="text-xl text-cocoa pr-6">${escapeHTML(q.question)}</h4>
+                </div>
+            `).join('');
+        }
+
+        function openQuizSolver(id) {
+            const quiz = loadQuizzes().find(q => q.id === id);
+            if (!quiz) return;
+            document.getElementById('quizList').classList.add('hidden');
+            document.getElementById('quizSolver').classList.remove('hidden');
+            document.getElementById('solverAuthor').textContent = `출제자: ${quiz.author} · ${quiz.type === 'ox' ? 'O/X' : '객관식'}`;
+            document.getElementById('solverQuestion').textContent = quiz.question;
+            document.getElementById('solverFeedback').classList.add('hidden');
+
+            const optWrap = document.getElementById('solverOptions');
+            if (quiz.type === 'ox') {
+                optWrap.className = 'grid grid-cols-2 gap-4 max-w-md mx-auto mb-7';
+                optWrap.innerHTML = `
+                    <button type="button" onclick="checkUserQuiz(${quiz.id}, 'O')" class="hand-btn py-6 rounded-3xl bg-pastelBlue text-cocoa text-5xl">O</button>
+                    <button type="button" onclick="checkUserQuiz(${quiz.id}, 'X')" class="hand-btn py-6 rounded-3xl bg-pastelPink text-cocoa text-5xl">X</button>
+                `;
+            } else {
+                optWrap.className = 'grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto mb-7';
+                optWrap.innerHTML = quiz.options.map((opt, idx) => `
+                    <button type="button" onclick="checkUserQuiz(${quiz.id}, '${idx}')" class="hand-btn p-4 rounded-2xl bg-creamLight hover:bg-pastelYellow text-cocoa text-lg text-left">
+                        ${idx + 1}. ${escapeHTML(opt)}
+                    </button>
+                `).join('');
+            }
+        }
+
+        function checkUserQuiz(id, choice) {
+            const quiz = loadQuizzes().find(q => q.id === id);
+            if (!quiz) return;
+            const isCorrect = String(quiz.correct) === String(choice);
+            const fb = document.getElementById('solverFeedback');
+            const title = document.getElementById('solverFeedbackTitle');
+            const desc = document.getElementById('solverFeedbackDesc');
+
+            fb.classList.remove('hidden', 'bg-pastelMint', 'bg-pastelPink');
+            if (isCorrect) {
+                fb.classList.add('bg-pastelMint');
+                title.textContent = '정답이에요! 정말 잘했어요!';
+                fireConfetti();
+            } else {
+                const ans = quiz.type === 'ox' ? quiz.correct : `${Number(quiz.correct) + 1}번 (${quiz.options[quiz.correct]})`;
+                fb.classList.add('bg-pastelPink');
+                title.textContent = `아쉬워요! 정답은 [ ${ans} ]`;
+            }
+            desc.textContent = quiz.explanation ? `해설: ${quiz.explanation}` : '다른 퀴즈도 풀어보세요!';
+        }
+
+        function closeQuizSolver() {
+            document.getElementById('quizSolver').classList.add('hidden');
+            document.getElementById('quizList').classList.remove('hidden');
+        }
+
+        document.getElementById('quizCreateForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const author = document.getElementById('qAuthor').value.trim();
+            const type = document.getElementById('qType').value;
+            const question = document.getElementById('qQuestion').value.trim();
+            const explanation = document.getElementById('qExplanation').value.trim();
+            if (!author || !question) return;
+
+            const newQuiz = { id: Date.now(), author, type, question, explanation };
+            if (type === 'ox') {
+                newQuiz.correct = document.querySelector('input[name="oxCorrect"]:checked').value;
+            } else {
+                newQuiz.options = [0, 1, 2, 3].map(i => document.getElementById(`mcOpt${i}`).value.trim());
+                if (newQuiz.options.some(o => !o)) {
+                    showToast('객관식 보기 4개를 모두 입력해 주세요!');
+                    return;
+                }
+                newQuiz.correct = document.getElementById('mcCorrect').value;
+            }
+
+            const quizzes = loadQuizzes();
+            quizzes.unshift(newQuiz);
+            saveQuizzes(quizzes);
+            e.target.reset();
+            toggleQuizTypeFields();
+            showToast('새 퀴즈가 등록되었어요!');
+            switchQuizTab('play');
+        });
+        renderQuizList();
+
+        // --- 4. 미니 게임 10종 + 게임별 TOP 5 랭킹 보드 (초기화 기능 없음) ---
+        const RANK_KEY = 'popple_games_rank_v3';
+        const GAMES = [
+            { id: 'catch', name: '팝콘팡팡잡기', desc: '떨어지는 팝콘 받기', unit: '점', lowerBetter: false },
+            { id: 'mole', name: '팝콘두더지', desc: '튀어나오는 팝콘 톡톡', unit: '점', lowerBetter: false },
+            { id: 'memory', name: '짝맞추기', desc: '같은 그림 카드 찾기', unit: '회', lowerBetter: true },
+            { id: 'clicker', name: '폭풍클릭커', desc: '15초 동안 빠르게 터치', unit: '회', lowerBetter: false },
+            { id: 'dodge', name: '별똥별피하기', desc: '좌우로 이동하며 피하기', unit: '초', lowerBetter: false },
+            { id: 'color', name: '색깔맞추기', desc: '글자 색과 같은 버튼 선택', unit: '점', lowerBetter: false },
+            { id: 'reaction', name: '반응속도테스트', desc: '초록불이 켜지면 클릭', unit: 'ms', lowerBetter: true },
+            { id: 'number', name: '숫자스피드', desc: '1부터 16까지 순서대로', unit: '초', lowerBetter: true },
+            { id: 'math', name: '암산챌린지', desc: '30초 덧셈 뺄셈 스피드', unit: '점', lowerBetter: false },
+            { id: 'timing', name: '타이밍바', desc: '움직이는 바를 골드존에 멈추기', unit: '점', lowerBetter: false },
+        ];
+
+        let activeGameId = 'catch';
+        let activeCleanup = null;
+
+        function getPlayerName() {
+            const val = document.getElementById('playerNickname').value.trim();
+            return val || '팝플친구';
+        }
+
+        function loadAllRanks() {
+            try { return JSON.parse(localStorage.getItem(RANK_KEY) || '{}'); } catch (e) { return {}; }
+        }
+        function recordScore(gameId, score) {
+            const game = GAMES.find(g => g.id === gameId);
+            if (!game) return;
+            const all = loadAllRanks();
+            const list = all[gameId] || [];
+            list.push({ name: getPlayerName(), score: Number(score) });
+            list.sort((a, b) => game.lowerBetter ? a.score - b.score : b.score - a.score);
+            all[gameId] = list.slice(0, 5);
+            try { localStorage.setItem(RANK_KEY, JSON.stringify(all)); } catch (e) {}
+            renderRanking(gameId);
+            showToast(`${game.name} 기록(${score}${game.unit})이 저장되었어요!`);
+        }
+
+        function renderRanking(gameId) {
+            const game = GAMES.find(g => g.id === gameId);
+            document.getElementById('rankingGameLabel').textContent = `${game.name} (${game.desc})`;
+            const list = (loadAllRanks()[gameId]) || [];
+            const wrap = document.getElementById('rankingList');
+            if (list.length === 0) {
+                wrap.innerHTML = `<div class="text-center py-8 text-cocoaSoft text-base bg-creamLight border-2 border-dashed border-cocoa/30 rounded-2xl">아직 기록이 없어요.<br>첫 번째 1등에 도전해보세요!</div>`;
+                return;
+            }
+            const badges = ['bg-pastelYellow', 'bg-pastelBlue', 'bg-pastelPeach', 'bg-paperWhite', 'bg-paperWhite'];
+            wrap.innerHTML = list.map((row, idx) => `
+                <div class="flex items-center justify-between px-4 py-3 rounded-2xl border-2 border-cocoa ${badges[idx]}">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-paperWhite border-2 border-cocoa flex items-center justify-center text-sm text-cocoa">${idx + 1}</span>
+                        <span class="text-base text-cocoa">${escapeHTML(row.name)}</span>
+                    </div>
+                    <span class="text-base text-[#d97724]">${row.score}${game.unit}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderGameSelector() {
+            const grid = document.getElementById('gameSelectorGrid');
+            grid.innerHTML = GAMES.map((g, i) => `
+                <button type="button" onclick="selectGame('${g.id}')" class="hand-btn px-3 py-3 rounded-2xl text-center text-sm sm:text-base ${g.id === activeGameId ? 'bg-pastelOrange text-cocoa' : 'bg-paperWhite text-cocoaSoft hover:bg-creamLight'}">
+                    <div class="text-cocoa">${i + 1}. ${g.name}</div>
+                </button>
+            `).join('');
+        }
+
+        function selectGame(gameId) {
+            if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+            activeGameId = gameId;
+            const game = GAMES.find(g => g.id === gameId);
+            document.getElementById('activeGameTitle').textContent = `${game.name} (${game.desc})`;
+            document.getElementById('activeGameDesc').textContent = `닉네임 '${getPlayerName()}'(으)로 TOP 5에 도전하세요!`;
+            document.getElementById('gameHudText').textContent = '준비 완료';
+            renderGameSelector();
+            renderRanking(gameId);
+            mountGameIntro(gameId);
+        }
+
+        function setHud(text) {
+            document.getElementById('gameHudText').textContent = text;
+        }
+
+        function mountGameIntro(gameId) {
+            const game = GAMES.find(g => g.id === gameId);
+            const stage = document.getElementById('gameStage');
+            stage.innerHTML = `
+                <div class="text-center py-8 px-4">
+                    <h4 class="text-2xl sm:text-3xl text-cocoa mb-3">${game.name}</h4>
+                    <p class="text-base sm:text-lg text-cocoaSoft mb-7">${game.desc}</p>
+                    <button type="button" onclick="launchGame('${gameId}')" class="hand-btn px-9 py-3.5 rounded-full bg-pastelOrange hover:bg-[#ffa754] text-cocoa text-xl">
+                        게임 시작하기
+                    </button>
+                </div>
+            `;
+        }
+
+        function launchGame(gameId) {
+            if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+            const stage = document.getElementById('gameStage');
+            stage.innerHTML = '';
+            const runners = {
+                catch: startCatchGame,
+                mole: startMoleGame,
+                memory: startMemoryGame,
+                clicker: startClickerGame,
+                dodge: startDodgeGame,
+                color: startColorGame,
+                reaction: startReactionGame,
+                number: startNumberGame,
+                math: startMathGame,
+                timing: startTimingGame
+            };
+            if (runners[gameId]) runners[gameId](stage);
+        }
+
+        // 1) 팝콘팡팡잡기 (떨어지는 팝콘 받기)
+        function startCatchGame(stage) {
+            stage.classList.remove('p-4');
+            stage.classList.add('p-0');
+            stage.innerHTML = `<canvas class="game-canvas h-[360px] w-full bg-[#fff9e2]"></canvas>`;
+            const canvas = stage.querySelector('canvas');
+            const ctx = canvas.getContext('2d');
+            const rect = stage.getBoundingClientRect();
+            canvas.width = Math.max(300, rect.width);
+            canvas.height = 360;
+
+            let score = 0, timeLeft = 30, running = true;
+            const basket = { x: canvas.width / 2 - 42, y: canvas.height - 46, w: 84, h: 28 };
+            const items = [];
+            const keys = { left: false, right: false };
+
+            const onKeyDown = e => { if (e.key === 'ArrowLeft') keys.left = true; if (e.key === 'ArrowRight') keys.right = true; };
+            const onKeyUp = e => { if (e.key === 'ArrowLeft') keys.left = false; if (e.key === 'ArrowRight') keys.right = false; };
+            const moveTo = cx => {
+                const r = canvas.getBoundingClientRect();
+                basket.x = Math.max(0, Math.min(canvas.width - basket.w, cx - r.left - basket.w / 2));
+            };
+            const onMouse = e => moveTo(e.clientX);
+            const onTouch = e => { e.preventDefault(); moveTo(e.touches[0].clientX); };
+
+            window.addEventListener('keydown', onKeyDown);
+            window.addEventListener('keyup', onKeyUp);
+            canvas.addEventListener('mousemove', onMouse);
+            canvas.addEventListener('touchmove', onTouch, { passive: false });
+
+            const spawnId = setInterval(() => {
+                const r = Math.random();
+                const kind = r > 0.78 ? 'bomb' : r > 0.6 ? 'star' : 'pop';
+                items.push({ x: 24 + Math.random() * (canvas.width - 48), y: -20, vy: 3 + Math.random() * 2.2, kind });
+            }, 520);
+
+            const timerId = setInterval(() => {
+                timeLeft--;
+                setHud(`점수: ${score} · ${timeLeft}초`);
+                if (timeLeft <= 0) {
+                    cleanup();
+                    recordScore('catch', score);
+                    stage.classList.add('p-4');
+                    mountGameIntro('catch');
+                }
+            }, 1000);
+
+            let rafId;
+            function loop() {
+                if (!running) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                if (keys.left) basket.x = Math.max(0, basket.x - 8);
+                if (keys.right) basket.x = Math.min(canvas.width - basket.w, basket.x + 8);
+
+                // 바구니
+                ctx.fillStyle = '#ffb770';
+                ctx.strokeStyle = '#5a3e28';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.roundRect(basket.x, basket.y, basket.w, basket.h, 12);
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#5a3e28';
+                ctx.font = '16px Jua, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('바구니', basket.x + basket.w / 2, basket.y + basket.h / 2 + 1);
+
+                for (let i = items.length - 1; i >= 0; i--) {
+                    const it = items[i];
+                    it.y += it.vy;
+                    ctx.beginPath();
+                    if (it.kind === 'pop') { ctx.fillStyle = '#ffe082'; ctx.arc(it.x, it.y, 14, 0, Math.PI * 2); }
+                    else if (it.kind === 'star') { ctx.fillStyle = '#b8d8f2'; ctx.arc(it.x, it.y, 16, 0, Math.PI * 2); }
+                    else { ctx.fillStyle = '#7a593d'; ctx.arc(it.x, it.y, 14, 0, Math.PI * 2); }
+                    ctx.fill();
+                    ctx.strokeStyle = '#5a3e28';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+
+                    if (it.kind === 'bomb') {
+                        ctx.fillStyle = '#fffdf5';
+                        ctx.font = '13px Jua, sans-serif';
+                        ctx.fillText('X', it.x, it.y + 1);
+                    } else if (it.kind === 'star') {
+                        ctx.fillStyle = '#5a3e28';
+                        ctx.font = '13px Jua, sans-serif';
+                        ctx.fillText('+30', it.x, it.y + 1);
+                    }
+
+                    if (it.y + 14 >= basket.y && it.y - 14 <= basket.y + basket.h && it.x >= basket.x - 10 && it.x <= basket.x + basket.w + 10) {
+                        score = Math.max(0, score + (it.kind === 'pop' ? 10 : it.kind === 'star' ? 30 : -15));
+                        setHud(`점수: ${score} · ${timeLeft}초`);
+                        items.splice(i, 1);
+                        continue;
+                    }
+                    if (it.y > canvas.height + 24) items.splice(i, 1);
+                }
+                rafId = requestAnimationFrame(loop);
+            }
+            setHud(`점수: 0 · 30초`);
+            loop();
+
+            function cleanup() {
+                running = false;
+                clearInterval(spawnId);
+                clearInterval(timerId);
+                cancelAnimationFrame(rafId);
+                window.removeEventListener('keydown', onKeyDown);
+                window.removeEventListener('keyup', onKeyUp);
+                canvas.removeEventListener('mousemove', onMouse);
+                canvas.removeEventListener('touchmove', onTouch);
+                stage.classList.add('p-4');
+            }
+            activeCleanup = cleanup;
+        }
+
+        // 2) 팝콘두더지 (튀어나오는 팝콘 톡톡)
+        function startMoleGame(stage) {
+            let score = 0, timeLeft = 20, activeIdx = -1;
+            stage.innerHTML = `<div class="grid grid-cols-3 gap-3 w-full max-w-sm">${Array.from({ length: 9 }, (_, i) => `<button type="button" data-i="${i}" class="mole-hole hand-btn h-20 rounded-2xl bg-paperWhite text-xl text-cocoa">-</button>`).join('')}</div>`;
+            const btns = stage.querySelectorAll('.mole-hole');
+            btns.forEach(b => b.addEventListener('click', () => {
+                if (Number(b.dataset.i) === activeIdx) {
+                    score += 10;
+                    activeIdx = -1;
+                    b.textContent = '톡!';
+                    b.classList.remove('bg-pastelYellow');
+                    b.classList.add('bg-pastelMint');
+                    setHud(`점수: ${score} · ${timeLeft}초`);
+                }
+            }));
+            const hopId = setInterval(() => {
+                btns.forEach(b => { b.textContent = '-'; b.className = 'mole-hole hand-btn h-20 rounded-2xl bg-paperWhite text-xl text-cocoa'; });
+                activeIdx = Math.floor(Math.random() * 9);
+                btns[activeIdx].textContent = '팝콘!';
+                btns[activeIdx].className = 'mole-hole hand-btn h-20 rounded-2xl bg-pastelYellow text-xl text-cocoa';
+            }, 680);
+            const timerId = setInterval(() => {
+                timeLeft--;
+                setHud(`점수: ${score} · ${timeLeft}초`);
+                if (timeLeft <= 0) {
+                    cleanup();
+                    recordScore('mole', score);
+                    mountGameIntro('mole');
+                }
+            }, 1000);
+            setHud(`점수: 0 · 20초`);
+            function cleanup() { clearInterval(hopId); clearInterval(timerId); }
+            activeCleanup = cleanup;
+        }
+
+        // 3) 짝맞추기 (같은 그림 카드 찾기)
+        function startMemoryGame(stage) {
+            const labels = ['팝콘', '별님', '달님', '구름', '하트', '행성', '사과', '꽃잎'];
+            const deck = [...labels, ...labels].sort(() => Math.random() - 0.5);
+            let open = [], matched = 0, tries = 0, locked = false;
+            stage.innerHTML = `<div class="grid grid-cols-4 gap-2.5 w-full max-w-md">${deck.map((label, idx) => `<button type="button" data-idx="${idx}" data-label="${label}" class="mem-card hand-btn h-16 rounded-2xl bg-pastelLavender text-base text-cocoa">?</button>`).join('')}</div>`;
+            setHud(`시도: 0회 · 0/8`);
+
+            stage.querySelectorAll('.mem-card').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (locked || btn.dataset.done === '1' || open.includes(btn)) return;
+                    btn.textContent = btn.dataset.label;
+                    btn.classList.remove('bg-pastelLavender');
+                    btn.classList.add('bg-paperWhite');
+                    open.push(btn);
+                    if (open.length === 2) {
+                        tries++;
+                        const [a, b] = open;
+                        if (a.dataset.label === b.dataset.label) {
+                            a.dataset.done = '1'; b.dataset.done = '1';
+                            a.classList.replace('bg-paperWhite', 'bg-pastelMint');
+                            b.classList.replace('bg-paperWhite', 'bg-pastelMint');
+                            matched++;
+                            open = [];
+                            setHud(`시도: ${tries}회 · ${matched}/8`);
+                            if (matched === 8) {
+                                recordScore('memory', tries);
+                                setTimeout(() => mountGameIntro('memory'), 600);
+                            }
+                        } else {
+                            locked = true;
+                            setTimeout(() => {
+                                [a, b].forEach(el => {
+                                    el.textContent = '?';
+                                    el.classList.remove('bg-paperWhite');
+                                    el.classList.add('bg-pastelLavender');
+                                });
+                                open = [];
+                                locked = false;
+                                setHud(`시도: ${tries}회 · ${matched}/8`);
+                            }, 550);
+                        }
+                    }
+                });
+            });
+            activeCleanup = () => {};
+        }
+
+        // 4) 폭풍클릭커 (15초 동안 빠르게 터치)
+        function startClickerGame(stage) {
+            let count = 0, timeLeft = 15;
+            stage.innerHTML = `<button type="button" id="clickerTarget" class="hand-btn w-48 h-48 rounded-full bg-pastelYellow hover:bg-[#ffd666] text-cocoa text-3xl">눌러요!<br><span id="clickerNum" class="text-4xl text-[#d97724]">0</span></button>`;
+            document.getElementById('clickerTarget').addEventListener('click', () => {
+                count++;
+                document.getElementById('clickerNum').textContent = count;
+                setHud(`클릭: ${count}회 · ${timeLeft}초`);
+            });
+            const timerId = setInterval(() => {
+                timeLeft--;
+                setHud(`클릭: ${count}회 · ${timeLeft}초`);
+                if (timeLeft <= 0) {
+                    clearInterval(timerId);
+                    recordScore('clicker', count);
+                    mountGameIntro('clicker');
+                }
+            }, 1000);
+            setHud(`클릭: 0회 · 15초`);
+            activeCleanup = () => clearInterval(timerId);
+        }
+
+        // 5) 별똥별피하기 (좌우로 이동하며 피하기)
+        function startDodgeGame(stage) {
+            stage.classList.remove('p-4');
+            stage.classList.add('p-0');
+            stage.innerHTML = `<canvas class="game-canvas h-[360px] w-full bg-[#3f2f24]"></canvas>`;
+            const canvas = stage.querySelector('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = Math.max(300, stage.getBoundingClientRect().width);
+            canvas.height = 360;
+
+            let running = true, startMs = Date.now(), sec = 0;
+            const player = { x: canvas.width / 2, y: canvas.height - 34, r: 16 };
+            const rocks = [];
+            const keys = { left: false, right: false };
+
+            const onKD = e => { if (e.key === 'ArrowLeft') keys.left = true; if (e.key === 'ArrowRight') keys.right = true; };
+            const onKU = e => { if (e.key === 'ArrowLeft') keys.left = false; if (e.key === 'ArrowRight') keys.right = false; };
+            const moveTo = cx => {
+                const r = canvas.getBoundingClientRect();
+                player.x = Math.max(20, Math.min(canvas.width - 20, cx - r.left));
+            };
+            const onMouse = e => moveTo(e.clientX);
+            const onTouch = e => { e.preventDefault(); moveTo(e.touches[0].clientX); };
+            window.addEventListener('keydown', onKD);
+            window.addEventListener('keyup', onKU);
+            canvas.addEventListener('mousemove', onMouse);
+            canvas.addEventListener('touchmove', onTouch, { passive: false });
+
+            const spawnId = setInterval(() => {
+                rocks.push({ x: 18 + Math.random() * (canvas.width - 36), y: -16, r: 13 + Math.random() * 6, vy: 3.5 + Math.random() * 2.5 });
+            }, 430);
+
+            let rafId;
+            function loop() {
+                if (!running) return;
+                sec = Math.floor((Date.now() - startMs) / 100) / 10;
+                setHud(`생존: ${sec.toFixed(1)}초`);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                if (keys.left) player.x = Math.max(20, player.x - 7);
+                if (keys.right) player.x = Math.min(canvas.width - 20, player.x + 7);
+
+                ctx.fillStyle = '#ffe082';
+                ctx.strokeStyle = '#fffdf5';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                for (let i = rocks.length - 1; i >= 0; i--) {
+                    const rk = rocks[i];
+                    rk.y += rk.vy;
+                    ctx.fillStyle = '#f7c6d0';
+                    ctx.beginPath();
+                    ctx.arc(rk.x, rk.y, rk.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    if (Math.hypot(rk.x - player.x, rk.y - player.y) < rk.r + player.r - 3) {
+                        cleanup();
+                        recordScore('dodge', sec.toFixed(1));
+                        mountGameIntro('dodge');
+                        return;
+                    }
+                    if (rk.y > canvas.height + 24) rocks.splice(i, 1);
+                }
+                rafId = requestAnimationFrame(loop);
+            }
+            loop();
+
+            function cleanup() {
+                running = false;
+                clearInterval(spawnId);
+                cancelAnimationFrame(rafId);
+                window.removeEventListener('keydown', onKD);
+                window.removeEventListener('keyup', onKU);
+                canvas.removeEventListener('mousemove', onMouse);
+                canvas.removeEventListener('touchmove', onTouch);
+                stage.classList.add('p-4');
+            }
+            activeCleanup = cleanup;
+        }
+
+        // 6) 색깔맞추기 (글자 색과 같은 버튼 선택)
+        function startColorGame(stage) {
+            const palette = [
+                { name: '빨강', hex: '#d9534f' },
+                { name: '파랑', hex: '#3b82f6' },
+                { name: '초록', hex: '#2e8b57' },
+                { name: '노랑', hex: '#d99b00' },
+            ];
+            let score = 0, timeLeft = 20, answer = null;
+            stage.innerHTML = `
+                <div class="text-center w-full max-w-sm">
+                    <div id="colorWord" class="text-5xl mb-7 bg-paperWhite border-2 border-cocoa rounded-3xl py-6">색깔</div>
+                    <div class="grid grid-cols-2 gap-3">${palette.map(p => `<button type="button" data-name="${p.name}" class="col-btn hand-btn py-3.5 rounded-2xl bg-paperWhite text-cocoa text-xl">${p.name}</button>`).join('')}</div>
+                </div>`;
+            function next() {
+                const word = palette[Math.floor(Math.random() * palette.length)];
+                const ink = palette[Math.floor(Math.random() * palette.length)];
+                answer = ink.name;
+                const el = document.getElementById('colorWord');
+                el.textContent = word.name;
+                el.style.color = ink.hex;
+            }
+            stage.querySelectorAll('.col-btn').forEach(btn => btn.addEventListener('click', () => {
+                if (btn.dataset.name === answer) score += 10;
+                else score = Math.max(0, score - 5);
+                setHud(`점수: ${score} · ${timeLeft}초`);
+                next();
+            }));
+            const timerId = setInterval(() => {
+                timeLeft--;
+                setHud(`점수: ${score} · ${timeLeft}초`);
+                if (timeLeft <= 0) {
+                    clearInterval(timerId);
+                    recordScore('color', score);
+                    mountGameIntro('color');
+                }
+            }, 1000);
+            next();
+            setHud(`점수: 0 · 20초`);
+            activeCleanup = () => clearInterval(timerId);
+        }
+
+        // 7) 반응속도테스트 (초록불이 켜지면 클릭)
+        function startReactionGame(stage) {
+            let state = 'wait', startTime = 0, timeoutId = null;
+            stage.innerHTML = `<button type="button" id="reactBox" class="hand-btn w-full h-[280px] rounded-3xl bg-pastelPink text-cocoa text-2xl sm:text-3xl">기다리세요... 초록불이 켜지면 클릭!</button>`;
+            const box = document.getElementById('reactBox');
+            setHud('대기 중');
+            timeoutId = setTimeout(() => {
+                state = 'go';
+                startTime = performance.now();
+                box.className = 'hand-btn w-full h-[280px] rounded-3xl bg-pastelMint text-cocoa text-3xl';
+                box.textContent = '지금 클릭!';
+                setHud('클릭!');
+            }, 1500 + Math.random() * 2200);
+
+            box.addEventListener('click', () => {
+                if (state === 'wait') {
+                    clearTimeout(timeoutId);
+                    showToast('너무 빨랐어요! 다시 도전해 보세요.');
+                    mountGameIntro('reaction');
+                } else if (state === 'go') {
+                    const ms = Math.round(performance.now() - startTime);
+                    recordScore('reaction', ms);
+                    mountGameIntro('reaction');
+                }
+            });
+            activeCleanup = () => clearTimeout(timeoutId);
+        }
+
+        // 8) 숫자스피드 (1부터 16까지 순서대로)
+        function startNumberGame(stage) {
+            const nums = Array.from({ length: 16 }, (_, i) => i + 1).sort(() => Math.random() - 0.5);
+            let nextNum = 1;
+            const startMs = performance.now();
+            stage.innerHTML = `<div class="grid grid-cols-4 gap-2.5 w-full max-w-sm">${nums.map(n => `<button type="button" data-n="${n}" class="num-btn hand-btn h-16 rounded-2xl bg-paperWhite text-2xl text-cocoa">${n}</button>`).join('')}</div>`;
+            setHud(`다음 숫자: 1`);
+            stage.querySelectorAll('.num-btn').forEach(btn => btn.addEventListener('click', () => {
+                if (Number(btn.dataset.n) === nextNum) {
+                    btn.disabled = true;
+                    btn.classList.replace('bg-paperWhite', 'bg-pastelMint');
+                    btn.classList.add('opacity-60');
+                    nextNum++;
+                    if (nextNum > 16) {
+                        const sec = ((performance.now() - startMs) / 1000).toFixed(2);
+                        recordScore('number', sec);
+                        mountGameIntro('number');
+                    } else {
+                        setHud(`다음 숫자: ${nextNum}`);
+                    }
+                }
+            }));
+            activeCleanup = () => {};
+        }
+
+        // 9) 암산챌린지 (30초 덧셈 뺄셈 스피드)
+        function startMathGame(stage) {
+            let score = 0, timeLeft = 30, answer = 0;
+            stage.innerHTML = `
+                <div class="text-center w-full max-w-sm">
+                    <div id="mathQ" class="text-4xl text-cocoa bg-paperWhite border-2 border-cocoa rounded-3xl py-6 mb-5">0 + 0 = ?</div>
+                    <div class="grid grid-cols-2 gap-3" id="mathOpts"></div>
+                </div>`;
+            function next() {
+                const a = 2 + Math.floor(Math.random() * 18);
+                const b = 1 + Math.floor(Math.random() * 12);
+                const isPlus = Math.random() > 0.4;
+                answer = isPlus ? a + b : Math.max(a, b) - Math.min(a, b);
+                document.getElementById('mathQ').textContent = isPlus ? `${a} + ${b} = ?` : `${Math.max(a, b)} - ${Math.min(a, b)} = ?`;
+                const opts = new Set([answer]);
+                while (opts.size < 4) opts.add(Math.max(0, answer + Math.floor(Math.random() * 9) - 4));
+                const arr = [...opts].sort(() => Math.random() - 0.5);
+                document.getElementById('mathOpts').innerHTML = arr.map(v => `<button type="button" data-v="${v}" class="math-btn hand-btn py-3.5 rounded-2xl bg-pastelYellow text-cocoa text-2xl">${v}</button>`).join('');
+                stage.querySelectorAll('.math-btn').forEach(btn => btn.addEventListener('click', () => {
+                    if (Number(btn.dataset.v) === answer) score += 10;
+                    setHud(`점수: ${score} · ${timeLeft}초`);
+                    next();
+                }));
+            }
+            const timerId = setInterval(() => {
+                timeLeft--;
+                setHud(`점수: ${score} · ${timeLeft}초`);
+                if (timeLeft <= 0) {
+                    clearInterval(timerId);
+                    recordScore('math', score);
+                    mountGameIntro('math');
+                }
+            }, 1000);
+            next();
+            setHud(`점수: 0 · 30초`);
+            activeCleanup = () => clearInterval(timerId);
+        }
+
+        // 10) 타이밍바 (움직이는 바를 골드존에 멈추기)
+        function startTimingGame(stage) {
+            let pos = 0, dir = 2.6, score = 0, rounds = 0, running = true;
+            stage.innerHTML = `
+                <div class="w-full max-w-md text-center">
+                    <div class="relative w-full h-12 bg-paperWhite border-2 border-cocoa rounded-full overflow-hidden mb-7">
+                        <div class="absolute top-0 bottom-0 left-[40%] w-[20%] bg-pastelYellow border-x-2 border-cocoa"></div>
+                        <div id="timingNeedle" class="absolute top-0 bottom-0 w-3 bg-[#d97724] border border-cocoa rounded-full" style="left: 0%;"></div>
+                    </div>
+                    <button type="button" id="stopBarBtn" class="hand-btn px-10 py-4 rounded-full bg-pastelOrange text-cocoa text-2xl">멈춰라!</button>
+                </div>`;
+            const needle = document.getElementById('timingNeedle');
+            let rafId;
+            function loop() {
+                if (!running) return;
+                pos += dir;
+                if (pos >= 97 || pos <= 0) dir *= -1;
+                needle.style.left = `${pos}%`;
+                rafId = requestAnimationFrame(loop);
+            }
+            document.getElementById('stopBarBtn').addEventListener('click', () => {
+                rounds++;
+                const dist = Math.abs(pos - 49);
+                const pts = dist <= 10 ? 30 : dist <= 22 ? 15 : 5;
+                score += pts;
+                setHud(`점수: ${score} · ${rounds}/3회`);
+                if (rounds >= 3) {
+                    running = false;
+                    cancelAnimationFrame(rafId);
+                    recordScore('timing', score);
+                    mountGameIntro('timing');
+                }
+            });
+            setHud(`점수: 0 · 0/3회`);
+            loop();
+            activeCleanup = () => { running = false; cancelAnimationFrame(rafId); };
+        }
+
+        selectGame('catch');
+
+        // --- 5. 디지털 티켓 발급기 (해시 기반 24종) + PNG 다운로드 ---
+        const LUCKY_ITEMS_24 = [
+            { item: '반짝이는 망원경', text: '호기심이 행운을 불러와요! 새로운 과학 기사를 읽어보세요.' },
+            { item: '달콤한 카라멜 팝콘', text: '웃음이 넘치는 하루! 친구에게 따뜻한 댓글을 남겨보세요.' },
+            { item: '무지개 시험관', text: '아이디어가 퐁퐁 샘솟는 날! 그림이나 이야기를 시작해 볼까요?' },
+            { item: '나무 탐사 수첩', text: '주변을 유심히 살피면 작고 소중한 발견이 기다리고 있어요.' },
+            { item: '종이 우주선 배지', text: '도전하기 딱 좋은 날! 망설였던 일이 있다면 출발해요.' },
+            { item: '네잎클로버 책갈피', text: '작은 친절이 큰 행운으로 돌아오는 기분 좋은 하루예요.' },
+            { item: '따뜻한 코코아 머그', text: '마음이 편안해지는 날이에요. 좋아하는 음악과 함께 쉬어보세요.' },
+            { item: '별모양 지우개', text: '실수는 금방 지워지고 멋진 정답만 남게 될 거예요!' },
+            { item: '민트색 돋보기', text: '숨겨진 단서를 찾는 능력이 올라가는 특별한 날이에요.' },
+            { item: '노란색 스케치북', text: '머릿속 상상을 그림으로 펼치면 칭찬이 따라와요.' },
+            { item: '파스텔 만년필', text: '글을 쓰기 좋은 날이에요. 멋진 일기나 소설을 적어보세요.' },
+            { item: '포근한 구름 쿠션', text: '조금 느려도 괜찮아요. 나만의 속도로 걸어가면 충분해요.' },
+            { item: '반짝이 스티커팩', text: '친구들과 나누는 작은 기쁨이 하루를 더욱 빛내줘요.' },
+            { item: '황금 나침반', text: '앞으로 나아갈 멋진 방향이 또렷하게 보이는 날이에요.' },
+            { item: '버터빛 모래시계', text: '집중력이 최고조에 달해요! 어려운 문제도 척척 풀려요.' },
+            { item: '동글동글 지구본', text: '넓은 세상을 향한 꿈이 한 뼘 더 자라나는 하루예요.' },
+            { item: '딸기우유 텀블러', text: '달콤한 에너지가 가득 충전되어 활기찬 하루를 보내요.' },
+            { item: '햇살 유리병', text: '밝은 인사를 건네면 좋은 일이 두 배로 찾아올 거예요.' },
+            { item: '파란색 종이비행기', text: '멀리 있는 친구에게 반가운 소식이 날아올지도 몰라요.' },
+            { item: '아늑한 독서등', text: '책 속에서 반짝이는 영감을 얻는 지혜로운 날이에요.' },
+            { item: '꿀벌 모양 키링', text: '부지런한 노력이 달콤한 결과로 이어지는 하루랍니다.' },
+            { item: '크림색 엽서', text: '고마운 마음을 한 줄로 전하면 특별한 추억이 생겨요.' },
+            { item: '조약돌 문진', text: '차분한 마음 덕분에 어떤 일도 흔들리지 않고 해낼 수 있어요.' },
+            { item: '음악 오르골', text: '잔잔한 기쁨과 설렘이 하루 종일 곁에 머무를 거예요.' }
+        ];
+
+        let currentTicket = {
+            name: '멋진 팝플 친구',
+            code: '#PP-0104-0000',
+            item: LUCKY_ITEMS_24[0].item,
+            text: LUCKY_ITEMS_24[0].text
+        };
+
+        function generateTicket(withEffects = false) {
+            const raw = document.getElementById('ticketNickname').value.trim();
+            const name = raw || '멋진 팝플 친구';
+            const h = hashString(name);
+            const matched = LUCKY_ITEMS_24[h % LUCKY_ITEMS_24.length];
+            const num = String((h % 9000) + 1000);
+            const code = `#PP-0104-${num}`;
+
+            currentTicket = { name, code, item: matched.item, text: matched.text };
+            document.getElementById('ticketOwnerName').textContent = name;
+            document.getElementById('ticketNumber').textContent = code;
+            document.getElementById('fortuneItem').textContent = matched.item;
+            document.getElementById('fortuneText').textContent = matched.text;
+
+            if (withEffects) {
+                const preview = document.getElementById('ticketPreview');
+                preview.classList.add('scale-[0.98]');
+                setTimeout(() => preview.classList.remove('scale-[0.98]'), 160);
+                fireConfetti();
+                showToast(`${name}님의 고유 티켓이 발급되었어요!`);
+            }
+        }
+        generateTicket(false);
+
+        function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            let curY = y;
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+                    ctx.fillText(line.trim(), x, curY);
+                    line = words[n] + ' ';
+                    curY += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line.trim(), x, curY);
+        }
+
+        async function downloadTicketPNG() {
+            if (document.fonts && document.fonts.load) {
+                try { await document.fonts.load('32px "Jua"'); await document.fonts.ready; } catch (e) {}
+            }
+            const c = document.createElement('canvas');
+            c.width = 960;
+            c.height = 460;
+            const ctx = c.getContext('2d');
+
+            // 외부 여백 크림 배경
+            ctx.fillStyle = '#fbf3d5';
+            ctx.fillRect(0, 0, c.width, c.height);
+
+            // 티켓 그림자
+            ctx.fillStyle = '#5a3e28';
+            ctx.beginPath();
+            ctx.roundRect(40, 48, 880, 372, 32);
+            ctx.fill();
+
+            // 티켓 왼쪽 본체
+            ctx.fillStyle = '#fffdf5';
+            ctx.beginPath();
+            ctx.roundRect(40, 38, 600, 372, [32, 0, 0, 32]);
+            ctx.fill();
+
+            // 티켓 오른쪽 운세 영역
+            ctx.fillStyle = '#ffe082';
+            ctx.beginPath();
+            ctx.roundRect(640, 38, 280, 372, [0, 32, 32, 0]);
+            ctx.fill();
+
+            // 전체 테두리
+            ctx.strokeStyle = '#5a3e28';
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.roundRect(40, 38, 880, 372, 32);
+            ctx.stroke();
+
+            // 절취선
+            ctx.setLineDash([12, 10]);
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(640, 50);
+            ctx.lineTo(640, 398);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // 상단 배지
+            ctx.fillStyle = '#ffe082';
+            ctx.strokeStyle = '#5a3e28';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.roundRect(84, 78, 224, 38, 19);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#5a3e28';
+            ctx.font = '18px "Jua", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('POPCORN PLANET DAY', 196, 98);
+
+            // 메인 제목
+            ctx.textAlign = 'left';
+            ctx.font = '50px "Jua", sans-serif';
+            ctx.fillStyle = '#5a3e28';
+            ctx.fillText('1월 4일 팝플의 날', 84, 168);
+
+            ctx.font = '22px "Jua", sans-serif';
+            ctx.fillStyle = '#7a593d';
+            ctx.fillText('기념일 공식 입장권 · SPECIAL PASS', 84, 212);
+
+            // 깔끔한 팝콘 일러스트 그리기 (불필요한 점 없음)
+            ctx.save();
+            ctx.translate(495, 86);
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#5a3e28';
+            ctx.fillStyle = '#fffdf5';
+            ctx.beginPath(); ctx.arc(30, 36, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#ffe082';
+            ctx.beginPath(); ctx.arc(52, 24, 19, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#fffdf5';
+            ctx.beginPath(); ctx.arc(74, 36, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#ffb770';
+            ctx.beginPath();
+            ctx.moveTo(16, 48); ctx.lineTo(88, 48); ctx.lineTo(78, 102); ctx.lineTo(26, 102); ctx.closePath();
+            ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#5a3e28';
+            ctx.beginPath(); ctx.arc(43, 74, 3.5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(61, 74, 3.5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(52, 82, 5, 0.2, Math.PI - 0.2); ctx.stroke();
+            ctx.restore();
+
+            // 하단 점선
+            ctx.setLineDash([8, 8]);
+            ctx.strokeStyle = 'rgba(90,62,40,0.35)';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(84, 276);
+            ctx.lineTo(596, 276);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // 닉네임 & 고유 번호
+            ctx.font = '18px "Jua", sans-serif';
+            ctx.fillStyle = '#7a593d';
+            ctx.fillText('티켓 주인', 84, 312);
+            ctx.font = '34px "Jua", sans-serif';
+            ctx.fillStyle = '#5a3e28';
+            ctx.fillText(currentTicket.name, 84, 354);
+
+            ctx.textAlign = 'right';
+            ctx.font = '18px "Jua", sans-serif';
+            ctx.fillStyle = '#7a593d';
+            ctx.fillText('고유 티켓 번호', 596, 312);
+            ctx.font = '26px "Jua", sans-serif';
+            ctx.fillStyle = '#d97724';
+            ctx.fillText(currentTicket.code, 596, 354);
+
+            // 오른쪽 운세 영역 텍스트
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#fffdf5';
+            ctx.strokeStyle = '#5a3e28';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.roundRect(700, 78, 160, 36, 18);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#5a3e28';
+            ctx.font = '17px "Jua", sans-serif';
+            ctx.fillText('오늘의 팝플 운세', 780, 97);
+
+            // 별 아이콘
+            ctx.fillStyle = '#fffdf5';
+            ctx.beginPath();
+            ctx.moveTo(780, 134); ctx.lineTo(790, 156); ctx.lineTo(814, 159);
+            ctx.lineTo(796, 175); ctx.lineTo(801, 198); ctx.lineTo(780, 186);
+            ctx.lineTo(759, 198); ctx.lineTo(764, 175); ctx.lineTo(746, 159); ctx.lineTo(770, 156);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.font = '16px "Jua", sans-serif';
+            ctx.fillStyle = '#7a593d';
+            ctx.fillText('행운의 아이템', 780, 232);
+            ctx.font = '26px "Jua", sans-serif';
+            ctx.fillStyle = '#5a3e28';
+            ctx.fillText(currentTicket.item, 780, 268);
+
+            ctx.font = '17px "Jua", sans-serif';
+            ctx.fillStyle = '#5a3e28';
+            wrapCanvasText(ctx, currentTicket.text, 780, 316, 224, 26);
+
+            const link = document.createElement('a');
+            link.download = `팝플의날_티켓_${currentTicket.name}.png`;
+            link.href = c.toDataURL('image/png');
+            link.click();
+            showToast('티켓 이미지가 PNG로 저장되었어요!');
+        }
+
+        // --- 6. 팝플 채팅방 & 닉네임 연동 ---
+        const CHAT_KEY = 'popple_day_chat_v1';
+        const NICK_KEY = 'popple_day_my_nick_v1';
+        const USERS_KEY = 'popple_day_users_v1';
+        const CURRENT_USER_KEY = 'popple_day_current_user_v1';
+        const PROFILE_NOTES_KEY = 'popple_day_profile_notes_v1';
+
+        const DEFAULT_AVATAR_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">' +
+            '<rect width="80" height="80" rx="40" fill="#ffe89e"/>' +
+            '<circle cx="40" cy="34" r="14" fill="#fffdf5" stroke="#5a3e28" stroke-width="3.5"/>' +
+            '<path d="M18 68 C22 52 58 52 62 68" fill="#ffb770" stroke="#5a3e28" stroke-width="3.5" stroke-linecap="round"/>' +
+            '<circle cx="35" cy="33" r="2.2" fill="#5a3e28"/>' +
+            '<circle cx="45" cy="33" r="2.2" fill="#5a3e28"/>' +
+            '<path d="M36 40 Q40 43 44 40" fill="none" stroke="#5a3e28" stroke-width="2.5" stroke-linecap="round"/>' +
+            '</svg>'
+        );
+
+        let selectedLoginProvider = 'google';
+        let activeProfileUserId = null;
+
+        function loadUsersMap() {
+            try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); } catch (e) { return {}; }
+        }
+        function saveUsersMap(map) {
+            try { localStorage.setItem(USERS_KEY, JSON.stringify(map)); } catch (e) {}
+        }
+        function getCurrentUserId() {
+            try { return localStorage.getItem(CURRENT_USER_KEY) || ''; } catch (e) { return ''; }
+        }
+        function getCurrentUser() {
+            const id = getCurrentUserId();
+            if (!id) return null;
+            return loadUsersMap()[id] || null;
+        }
+        function makeUserKey(provider, accountId) {
+            return `${provider}:${accountId.trim().toLowerCase()}`;
+        }
+
+        function selectLoginProvider(provider) {
+            selectedLoginProvider = provider;
+            const gBtn = document.getElementById('pickGoogleBtn');
+            const nBtn = document.getElementById('pickNaverBtn');
+            const label = document.getElementById('loginIdLabel');
+            const input = document.getElementById('loginAccountId');
+            if (provider === 'google') {
+                gBtn.className = 'hand-btn py-3 rounded-2xl bg-pastelBlue text-cocoa text-base flex items-center justify-center gap-2';
+                nBtn.className = 'hand-btn py-3 rounded-2xl bg-paperWhite text-cocoaSoft text-base flex items-center justify-center gap-2';
+                label.textContent = '구글 아이디 (이메일)';
+                input.placeholder = 'example@gmail.com';
+            } else {
+                nBtn.className = 'hand-btn py-3 rounded-2xl bg-pastelMint text-cocoa text-base flex items-center justify-center gap-2';
+                gBtn.className = 'hand-btn py-3 rounded-2xl bg-paperWhite text-cocoaSoft text-base flex items-center justify-center gap-2';
+                label.textContent = '네이버 아이디';
+                input.placeholder = 'example@naver.com';
+            }
+        }
+
+        function updateAccountUI() {
+            const user = getCurrentUser();
+            const gate = document.getElementById('loginGate');
+            const bar = document.getElementById('accountBar');
+            if (!user) {
+                if (gate) gate.classList.remove('hidden');
+                if (bar) bar.classList.add('hidden');
+                return;
+            }
+            if (gate) gate.classList.add('hidden');
+            if (bar) bar.classList.remove('hidden');
+
+            const avatar = user.avatar || DEFAULT_AVATAR_SVG;
+            const barAvatar = document.getElementById('accountBarAvatar');
+            const chatAvatar = document.getElementById('chatMyAvatarPreview');
+            const barProv = document.getElementById('accountBarProvider');
+            const barNick = document.getElementById('accountBarNick');
+
+            if (barAvatar) barAvatar.src = avatar;
+            if (chatAvatar) chatAvatar.src = avatar;
+            if (barProv) {
+                barProv.textContent = user.provider === 'naver' ? '네이버' : '구글';
+                barProv.className = `badge-text px-2 py-0.5 rounded-full border border-cocoa text-xs ${user.provider === 'naver' ? 'bg-pastelMint' : 'bg-pastelBlue'}`;
+            }
+            if (barNick) barNick.textContent = user.nickname;
+            syncAllNicknameInputs(user.nickname);
+        }
+
+        function logoutAccount() {
+            try { localStorage.removeItem(CURRENT_USER_KEY); } catch (e) {}
+            updateAccountUI();
+            showToast('로그아웃되었어요. 다시 로그인해 주세요!');
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const accountId = document.getElementById('loginAccountId').value.trim();
+            const nickname = document.getElementById('loginNickname').value.trim();
+            if (!accountId || !nickname) return;
+
+            // 실제 구글 / 네이버 아이디 형식 검증 (단일 HTML에서는 외부 OAuth 서버 직접 조회 불가)
+            const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/i;
+            const naverRegex = /^[a-zA-Z0-9_-]{5,20}(@naver\.com)?$/i;
+            if (selectedLoginProvider === 'google' && !gmailRegex.test(accountId)) {
+                showToast('올바른 구글 이메일(@gmail.com)을 입력해 주세요!');
+                return;
+            }
+            if (selectedLoginProvider === 'naver' && !naverRegex.test(accountId)) {
+                showToast('올바른 네이버 아이디(5~20자 또는 @naver.com)를 입력해 주세요!');
+                return;
+            }
+
+            const userKey = makeUserKey(selectedLoginProvider, accountId);
+            const users = loadUsersMap();
+            if (!users[userKey]) {
+                users[userKey] = {
+                    userKey,
+                    provider: selectedLoginProvider,
+                    accountId,
+                    nickname,
+                    avatar: DEFAULT_AVATAR_SVG,
+                    stats: { gb: 0, quiz: 0, game: 0 }
+                };
+            } else {
+                users[userKey].nickname = nickname;
+            }
+            saveUsersMap(users);
+            try {
+                localStorage.setItem(CURRENT_USER_KEY, userKey);
+                localStorage.setItem(NICK_KEY, nickname);
+            } catch (err) {}
+
+            updateAccountUI();
+            renderChatMessages();
+            showToast(`${nickname}님, 팝플의 날에 오신 걸 환영해요!`);
+        });
+
+        function incrementUserStat(statKey) {
+            const user = getCurrentUser();
+            if (!user) return;
+            const users = loadUsersMap();
+            if (!users[user.userKey]) return;
+            if (!users[user.userKey].stats) users[user.userKey].stats = { gb: 0, quiz: 0, game: 0 };
+            users[user.userKey].stats[statKey] = (users[user.userKey].stats[statKey] || 0) + 1;
+            saveUsersMap(users);
+        }
+
+        // 방명록/퀴즈/게임 기록 시 아이디별 활동 저장 연동
+        const _origRecordScore = recordScore;
+        recordScore = function(gameId, score) {
+            _origRecordScore(gameId, score);
+            incrementUserStat('game');
+        };
+        document.getElementById('guestbookForm').addEventListener('submit', () => incrementUserStat('gb'));
+        document.getElementById('quizCreateForm').addEventListener('submit', () => incrementUserStat('quiz'));
+
+        // 채팅 프로필 사진(프사) 등록
+        document.getElementById('chatAvatarFileInput').addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const user = getCurrentUser();
+            if (!user) { showToast('먼저 로그인해 주세요!'); return; }
+            const reader = new FileReader();
+            reader.onload = () => {
+                const users = loadUsersMap();
+                if (!users[user.userKey]) return;
+                users[user.userKey].avatar = reader.result;
+                saveUsersMap(users);
+                updateAccountUI();
+                renderChatMessages();
+                showToast('프로필 사진이 등록되었어요!');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // 프로필 모달 & 한마디 남기기
+        function loadProfileNotes() {
+            try { return JSON.parse(localStorage.getItem(PROFILE_NOTES_KEY) || '{}'); } catch (e) { return {}; }
+        }
+        function saveProfileNotes(map) {
+            try { localStorage.setItem(PROFILE_NOTES_KEY, JSON.stringify(map)); } catch (e) {}
+        }
+
+        function openMyProfile() {
+            const user = getCurrentUser();
+            if (user) openProfileModal(user.userKey);
+        }
+
+        function openProfileModal(userKey) {
+            const users = loadUsersMap();
+            const target = users[userKey];
+            if (!target) {
+                showToast('프로필 정보를 찾을 수 없어요.');
+                return;
+            }
+            activeProfileUserId = userKey;
+            document.getElementById('pmAvatar').src = target.avatar || DEFAULT_AVATAR_SVG;
+            document.getElementById('pmNickname').textContent = target.nickname;
+            document.getElementById('pmAccountId').textContent = target.accountId;
+            const pBadge = document.getElementById('pmProviderBadge');
+            pBadge.textContent = target.provider === 'naver' ? '네이버' : '구글';
+            pBadge.className = `badge-text px-2.5 py-0.5 rounded-full border border-cocoa text-xs ${target.provider === 'naver' ? 'bg-pastelMint' : 'bg-pastelBlue'}`;
+
+            const st = target.stats || { gb: 0, quiz: 0, game: 0 };
+            document.getElementById('pmStatGb').textContent = st.gb || 0;
+            document.getElementById('pmStatQuiz').textContent = st.quiz || 0;
+            document.getElementById('pmStatGame').textContent = st.game || 0;
+
+            renderProfileNotesList();
+            document.getElementById('profileModal').classList.remove('hidden');
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profileModal').classList.add('hidden');
+            activeProfileUserId = null;
+        }
+
+        function renderProfileNotesList() {
+            const wrap = document.getElementById('pmNotesList');
+            const all = loadProfileNotes();
+            const list = all[activeProfileUserId] || [];
+            if (list.length === 0) {
+                wrap.innerHTML = `<p class="text-sm text-cocoaSoft bg-creamLight rounded-2xl p-3 text-center">아직 남겨진 말이 없어요. 첫 한마디를 남겨보세요!</p>`;
+                return;
+            }
+            wrap.innerHTML = list.map(n => `
+                <div class="bg-creamLight border border-cocoa/30 rounded-2xl px-3.5 py-2 text-sm leading-[1.6]">
+                    <div class="flex items-center justify-between text-xs text-cocoaSoft mb-0.5">
+                        <span class="text-cocoa">${escapeHTML(n.from)}</span>
+                        <span>${escapeHTML(n.time || '')}</span>
+                    </div>
+                    <p class="text-cocoa break-words">${escapeHTML(n.text)}</p>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('pmNoteForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!activeProfileUserId) return;
+            const input = document.getElementById('pmNoteInput');
+            const text = input.value.trim();
+            if (!text) return;
+            const me = getCurrentUser();
+            const from = me ? me.nickname : getMyNickname();
+            const now = new Date();
+            const time = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            const all = loadProfileNotes();
+            if (!all[activeProfileUserId]) all[activeProfileUserId] = [];
+            all[activeProfileUserId].unshift({ from, text, time });
+            saveProfileNotes(all);
+            input.value = '';
+            renderProfileNotesList();
+            showToast('한마디를 남겼어요!');
+        });
+
+        function getMyNickname() {
+            const user = getCurrentUser();
+            if (user && user.nickname) return user.nickname;
+            try {
+                const saved = localStorage.getItem(NICK_KEY);
+                if (saved && saved.trim()) return saved.trim();
+            } catch (e) {}
+            const el = document.getElementById('chatNicknameInput');
+            return (el && el.value.trim()) ? el.value.trim() : '팝플친구';
+        }
+
+        function syncAllNicknameInputs(nick) {
+            const chatInput = document.getElementById('chatNicknameInput');
+            const badge = document.getElementById('currentChatNickBadge');
+            const playerInput = document.getElementById('playerNickname');
+            if (chatInput) chatInput.value = nick;
+            if (badge) badge.textContent = nick;
+            if (playerInput) playerInput.value = nick;
+        }
+
+        function applyChatNickname() {
+            const input = document.getElementById('chatNicknameInput');
+            const nextNick = (input.value || '').trim();
+            if (!nextNick) {
+                showToast('닉네임을 입력해 주세요!');
+                return;
+            }
+            const user = getCurrentUser();
+            if (user) {
+                const users = loadUsersMap();
+                if (users[user.userKey]) {
+                    users[user.userKey].nickname = nextNick;
+                    saveUsersMap(users);
+                }
+            }
+            try { localStorage.setItem(NICK_KEY, nextNick); } catch (e) {}
+            updateAccountUI();
+            renderChatMessages();
+            showToast(`닉네임이 '${nextNick}'(으)로 변경되었어요!`);
+        }
+
+        function loadChatMessages() {
+            try { return JSON.parse(localStorage.getItem(CHAT_KEY) || '[]'); } catch (e) { return []; }
+        }
+
+        function saveChatMessages(msgs) {
+            try { localStorage.setItem(CHAT_KEY, JSON.stringify(msgs.slice(-80))); } catch (e) {}
+        }
+
+        function renderChatMessages() {
+            const box = document.getElementById('chatMessages');
+            if (!box) return;
+            const myNick = getMyNickname();
+            const me = getCurrentUser();
+            const users = loadUsersMap();
+            const msgs = loadChatMessages();
+            if (msgs.length === 0) {
+                box.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center text-cocoaSoft py-10 leading-[1.7]">
+                    <p class="text-xl text-cocoa mb-1">아직 대화 내용이 없어요!</p>
+                    <p class="text-base">첫 메시지를 남겨 채팅방을 열어보세요.</p>
+                </div>`;
+                return;
+            }
+            box.innerHTML = msgs.map(m => {
+                const isMine = (me && m.userKey) ? m.userKey === me.userKey : m.nickname === myNick;
+                const u = m.userKey ? users[m.userKey] : null;
+                const avatar = (u && u.avatar) ? u.avatar : (m.avatar || DEFAULT_AVATAR_SVG);
+                const nickEsc = escapeHTML(u ? u.nickname : m.nickname);
+                const clickAttr = m.userKey ? `onclick="openProfileModal('${escapeHTML(m.userKey)}')"` : '';
+                return `
+                    <div class="flex items-start gap-2.5 ${isMine ? 'flex-row-reverse' : 'flex-row'}">
+                        <button type="button" ${clickAttr} title="${nickEsc} 프로필 보기" class="chat-avatar-btn rounded-full shrink-0 mt-0.5">
+                            <img src="${avatar}" alt="${nickEsc}" class="w-10 h-10 rounded-full border-2 border-cocoa object-cover bg-creamLight">
+                        </button>
+                        <div class="flex flex-col ${isMine ? 'items-end' : 'items-start'} max-w-[78%]">
+                            <div class="flex items-center gap-2 mb-1 px-1">
+                                <span class="text-sm text-cocoa">${nickEsc}</span>
+                                <span class="text-xs text-cocoaSoft">${escapeHTML(m.time || '')}</span>
+                            </div>
+                            <div class="px-4 py-2.5 rounded-2xl border-2 border-cocoa text-base text-cocoa break-words leading-[1.65] ${isMine ? 'bg-pastelYellow' : 'bg-paperWhite'}">
+                                ${escapeHTML(m.text)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        document.getElementById('chatForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const msgEl = document.getElementById('chatMessageInput');
+            const text = msgEl.value.trim();
+            if (!text) return;
+            const user = getCurrentUser();
+            const nickname = getMyNickname();
+            const now = new Date();
+            const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            const msgs = loadChatMessages();
+            msgs.push({
+                id: Date.now(),
+                userKey: user ? user.userKey : '',
+                nickname,
+                avatar: user ? user.avatar : DEFAULT_AVATAR_SVG,
+                text,
+                time
+            });
+            saveChatMessages(msgs);
+            msgEl.value = '';
+            renderChatMessages();
+        });
+
+        // 초기 로그인 상태·닉네임 및 채팅 불러오기
+        updateAccountUI();
+        syncAllNicknameInputs(getMyNickname());
+        renderChatMessages();
+
+        // 채팅방 실시간 현재 시간 표시
+        function updateChatLiveClock() {
+            const clockEl = document.getElementById('chatLiveClock');
+            if (!clockEl) return;
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mi = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            clockEl.textContent = `${hh}:${mi}:${ss}`;
+        }
+        updateChatLiveClock();
+        setInterval(updateChatLiveClock, 1000);
+    </script>
+</body>
+</html>
